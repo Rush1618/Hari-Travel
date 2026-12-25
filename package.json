@@ -1,0 +1,24 @@
+{
+  "name": "hari-holiday-home",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hari Holiday Home — Full-Stack Travel Booking Platform, Customer Portal, Employee CRM & Admin System",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=apps/api run start:dev",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build": "npm --workspace=packages/shared run build && npm --workspace=packages/validators run build && npm --workspace=packages/booking-engine run build && npm --workspace=packages/pricing-engine run build && npm --workspace=apps/api run build && npm --workspace=apps/web run build",
+    "typecheck": "npm --workspace=packages/shared run typecheck && npm --workspace=packages/validators run typecheck && npm --workspace=packages/booking-engine run typecheck && npm --workspace=packages/pricing-engine run typecheck && npm --workspace=apps/api run typecheck && npm --workspace=apps/web run typecheck",
+    "test": "npm run test --workspaces --if-present",
+    "db:generate": "npm --workspace=apps/api run prisma:generate",
+    "db:migrate": "npm --workspace=apps/api run prisma:migrate",
+    "db:seed": "npm --workspace=apps/api run prisma:seed"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

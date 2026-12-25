@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hhh-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hari_admin
+      POSTGRES_PASSWORD: change_me_in_prod
+      POSTGRES_DB: hari_holiday_home
+    ports:
+      - "5432:5432"
+    volumes:
+      - hhh_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hari_admin -d hari_holiday_home"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: hhh-mailpit
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  hhh_pg_data:

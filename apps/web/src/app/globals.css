@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #0D4A52;
+  --brand-primary-hover: #09363C;
+  --brand-accent: #B45309;
+  --brand-accent-soft: #FEF3C7;
+  --bg-canvas: #F4F1EA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EAE4D8;
+  --bg-ink: #142226;
+  --text-primary: #1C1917;
+  --text-secondary: #57534E;
+  --text-muted: #78716C;
+  --border-default: rgba(28, 25, 23, 0.1);
+  --font-inter: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-jakarta: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%230D4A52' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M-50 80 Q 100 20 220 90 T 450 70'/%3E%3Cpath d='M-50 140 Q 110 80 230 150 T 450 130'/%3E%3Cpath d='M-50 200 Q 120 140 240 210 T 450 190'/%3E%3Cpath d='M-50 260 Q 100 210 220 275 T 450 250'/%3E%3Cpath d='M-50 320 Q 130 270 250 335 T 450 310'/%3E%3C/g%3E%3C/svg%3E");
+  color: var(--text-primary);
+  font-family: var(--font-inter);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-jakarta);
+}

@@ -1,0 +1,404 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoleCode {
+  SUPER_ADMIN
+  BUSINESS_MANAGER
+  TRAVEL_CONSULTANT
+  BOOKING_OPERATIONS
+  FINANCE_EXECUTIVE
+  CUSTOMER_SUPPORT
+  CONTENT_MANAGER
+  AUDITOR
+  CUSTOMER
+}
+
+enum DestinationScope {
+  DOMESTIC
+  INTERNATIONAL
+}
+
+enum ProductStatus {
+  DRAFT
+  UNVERIFIED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum PriceUnit {
+  PER_PERSON
+  PER_COUPLE
+  PER_ROOM
+  PER_NIGHT
+  PER_BOOKING
+  STARTING_FROM
+  CUSTOM_QUOTE
+}
+
+enum BookingStatus {
+  NEW_ENQUIRY
+  LEAD_CREATED
+  CONTACTED
+  REQUIREMENTS_PENDING
+  QUOTE_PREPARATION
+  QUOTE_SENT
+  CUSTOMER_REVIEW
+  MODIFICATION_REQUESTED
+  QUOTE_ACCEPTED
+  AWAITING_PAYMENT
+  PAYMENT_PENDING
+  PAYMENT_VERIFIED
+  SUPPLIER_CONFIRMATION_PENDING
+  SUPPLIER_CONFIRMED
+  BOOKING_CONFIRMED
+  TRAVEL_DOCUMENTS_READY
+  TRAVEL_IN_PROGRESS
+  COMPLETED
+  CANCELLATION_REQUESTED
+  CANCELLATION_APPROVED
+  REFUND_PROCESSING
+  REFUNDED
+  REJECTED
+  EXPIRED
+}
+
+enum BookingType {
+  HOLIDAY_PACKAGE
+  CUSTOM_TRIP
+  VILLA_STAY
+  CRUISE
+  GROUP_TOUR
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  phone        String?
+  passwordHash String
+  mfaEnabled   Boolean  @default(false)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  customerProfile CustomerProfile?
+  employeeProfile EmployeeProfile?
+  userRoles       UserRole[]
+  sessions        Session[]
+  auditLogs       AuditLog[]
+  consentRecords  ConsentRecord[]
+}
+
+model Role {
+  id          String           @id @default(cuid())
+  code        RoleCode         @unique
+  name        String
+  description String?
+  users       UserRole[]
+  permissions RolePermission[]
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  code        String           @unique
+  description String?
+  roles       RolePermission[]
+}
+
+model UserRole {
+  userId String
+  roleId String
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role   Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+model Session {
+  id               String   @id @default(cuid())
+  userId           String
+  refreshTokenHash String
+  expiresAt        DateTime
+  createdAt        DateTime @default(now())
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model CustomerProfile {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  fullName      String
+  preferredCity String?
+  dpdpConsentAt DateTime
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  leads      Lead[]
+  quotations Quotation[]
+  bookings   Booking[]
+}
+
+model EmployeeProfile {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  employeeCode String   @unique
+  fullName     String
+  department   String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignedLeads Lead[]
+  quotations    Quotation[]
+  bookings      Booking[]
+}
+
+model Destination {
+  id             String           @id @default(cuid())
+  slug           String           @unique
+  name           String
+  scope          DestinationScope
+  country        String           @default("India")
+  state          String?
+  shortIntro     String
+  overview       String?
+  bestSeason     String?
+  status         ProductStatus    @default(UNVERIFIED)
+  seoTitle       String?
+  seoDescription String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  packages   Package[]
+  properties Property[]
+}
+
+model Package {
+  id                 String        @id @default(cuid())
+  slug               String        @unique
+  name               String
+  destinationId      String
+  departureCity      String?
+  category           String
+  shortDescription   String
+  nights             Int?
+  days               Int?
+  priceAmountPaise   Int?
+  priceUnit          PriceUnit     @default(CUSTOM_QUOTE)
+  availabilitySource String        @default("ENQUIRY_BASED")
+  status             ProductStatus @default(DRAFT)
+  ownerVerifiedAt    DateTime?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  destination Destination        @relation(fields: [destinationId], references: [id])
+  itineraries PackageItinerary[]
+}
+
+model PackageItinerary {
+  id          String  @id @default(cuid())
+  packageId   String
+  dayNumber   Int
+  title       String
+  description String
+  package     Package @relation(fields: [packageId], references: [id], onDelete: Cascade)
+
+  @@unique([packageId, dayNumber])
+}
+
+model Property {
+  id                 String        @id @default(cuid())
+  slug               String        @unique
+  name               String
+  destinationId      String
+  propertyType       String
+  bedrooms           Int?
+  bathrooms          Int?
+  maxGuests          Int?
+  hasPool            Boolean       @default(false)
+  petFriendly        Boolean       @default(false)
+  hasParking         Boolean       @default(false)
+  basePricePerNight  Int?
+  status             ProductStatus @default(DRAFT)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  destination Destination @relation(fields: [destinationId], references: [id])
+}
+
+model CruiseProduct {
+  id              String        @id @default(cuid())
+  slug            String        @unique
+  name            String
+  operatorName    String
+  departurePort   String?
+  durationNights  Int?
+  status          ProductStatus @default(UNVERIFIED)
+  ownerVerifiedAt DateTime?
+  createdAt       DateTime      @default(now())
+}
+
+model Lead {
+  id                 String   @id @default(cuid())
+  referenceNo        String   @unique
+  customerId         String?
+  assignedEmployeeId String?
+  contactName        String
+  contactEmail       String
+  contactPhone       String
+  destinationText    String
+  departureCity      String?
+  checkInDate        DateTime?
+  checkOutDate       DateTime?
+  adults             Int      @default(2)
+  children           Int      @default(0)
+  accommodationType  String   @default("HOTEL")
+  budgetRange        String?
+  travelCategory     String?
+  specialRequests    String?
+  status             String   @default("NEW_ENQUIRY")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  customer         CustomerProfile? @relation(fields: [customerId], references: [id])
+  assignedEmployee EmployeeProfile? @relation(fields: [assignedEmployeeId], references: [id])
+  quotations       Quotation[]
+
+  @@index([assignedEmployeeId, status])
+}
+
+model Quotation {
+  id           String   @id @default(cuid())
+  quoteNumber  String   @unique
+  leadId       String
+  customerId   String?
+  employeeId   String
+  version      Int      @default(1)
+  validUntil   DateTime
+  currency     String   @default("INR")
+  subtotalPaise Int
+  discountPaise Int     @default(0)
+  taxPaise      Int     @default(0)
+  grandTotalPaise Int
+  depositPaise  Int
+  status       String   @default("DRAFT")
+  createdAt    DateTime @default(now())
+
+  lead     Lead             @relation(fields: [leadId], references: [id])
+  customer CustomerProfile? @relation(fields: [customerId], references: [id])
+  employee EmployeeProfile  @relation(fields: [employeeId], references: [id])
+  items    QuotationItem[]
+  booking  Booking?
+}
+
+model QuotationItem {
+  id             String    @id @default(cuid())
+  quotationId    String
+  description    String
+  unitPricePaise Int
+  quantity       Int
+  taxRateBps     Int       @default(0)
+  quotation      Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+}
+
+model Booking {
+  id                 String        @id @default(cuid())
+  bookingRef         String        @unique
+  customerId         String
+  quotationId        String?       @unique
+  assignedEmployeeId String?
+  bookingType        BookingType
+  status             BookingStatus @default(AWAITING_PAYMENT)
+  totalAmountPaise   Int
+  paidAmountPaise    Int           @default(0)
+  balanceAmountPaise Int
+  currency           String        @default("INR")
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  customer             CustomerProfile       @relation(fields: [customerId], references: [id])
+  quotation            Quotation?            @relation(fields: [quotationId], references: [id])
+  assignedEmployee     EmployeeProfile?      @relation(fields: [assignedEmployeeId], references: [id])
+  statusHistory        BookingStatusHistory[]
+  supplierReservations SupplierReservation[]
+  paymentOrders        PaymentOrder[]
+
+  @@index([customerId, status])
+}
+
+model BookingStatusHistory {
+  id              String         @id @default(cuid())
+  bookingId       String
+  fromStatus      BookingStatus?
+  toStatus        BookingStatus
+  changedByUserId String?
+  reason          String?
+  createdAt       DateTime       @default(now())
+  booking         Booking        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId, createdAt])
+}
+
+model SupplierReservation {
+  id                  String   @id @default(cuid())
+  bookingId           String
+  supplierName        String
+  confirmationRef     String
+  confirmedByUserId   String
+  confirmedAt         DateTime @default(now())
+  booking             Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+}
+
+model PaymentOrder {
+  id             String   @id @default(cuid())
+  bookingId      String
+  gateway        String
+  gatewayOrderId String?
+  idempotencyKey String   @unique
+  amountPaise    Int
+  currency       String   @default("INR")
+  status         String   @default("CREATED")
+  createdAt      DateTime @default(now())
+  booking        Booking  @relation(fields: [bookingId], references: [id])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  action     String
+  resource   String
+  resourceId String?
+  ipAddress  String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([resource, resourceId])
+  @@index([createdAt])
+}
+
+model ConsentRecord {
+  id          String   @id @default(cuid())
+  userId      String
+  purpose     String
+  granted     Boolean
+  recordedAt  DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

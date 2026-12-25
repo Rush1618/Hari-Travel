@@ -1,0 +1,272 @@
+import { PriceUnit, ProductStatus } from '@hhh/shared';
+
+export interface DestinationItem {
+  slug: string;
+  name: string;
+  scope: 'DOMESTIC' | 'INTERNATIONAL';
+  country: string;
+  state?: string;
+  shortIntro: string;
+  bestSeason: string;
+  image?: string;
+  attractions: string[];
+  experiences: string[];
+  categories: string[];
+}
+
+export interface PackageItem {
+  slug: string;
+  name: string;
+  destinationSlug: string;
+  destinationName: string;
+  category: string;
+  shortDescription: string;
+  priceUnit: PriceUnit;
+  status: ProductStatus;
+  highlights: string[];
+}
+
+export const DESTINATIONS: DestinationItem[] = [
+  {
+    slug: 'goa',
+    name: 'Goa',
+    scope: 'DOMESTIC',
+    country: 'India',
+    state: 'Goa',
+    shortIntro: 'Sun-drenched beaches, heritage quarters, and relaxed coastal staycations.',
+    bestSeason: 'November to February (pleasant coastal weather; verify seasonal availability)',
+    image: '/images/dest-goa.jpg',
+    attractions: ['North Goa Beaches', 'South Goa Quiet Shores', 'Old Goa Heritage Churches', 'Mandovi Riverfront'],
+    experiences: ['Coastal Staycations', 'Family Beach Resorts', 'Private Villa Stays'],
+    categories: ['Beach', 'Family', 'Weekend', 'Staycation'],
+  },
+  {
+    slug: 'maharashtra',
+    name: 'Maharashtra',
+    scope: 'DOMESTIC',
+    country: 'India',
+    state: 'Maharashtra',
+    shortIntro: 'Hill stations, weekend retreats, and private luxury villas near Mumbai and Pune.',
+    bestSeason: 'October to May (monsoon retreats June to September)',
+    image: '/images/dest-maharashtra.jpg',
+    attractions: ['Panchgani Table Land', 'Mahabaleshwar Viewpoints', 'Lonavala & Khandala', 'Alibaug Coast'],
+    experiences: ['Private 3 BHK+ Villas', 'Family Celebrations', 'Weekend Getaways'],
+    categories: ['Hills', 'Villas', 'Weekend', 'Family'],
+  },
+  {
+    slug: 'kashmir',
+    name: 'Kashmir',
+    scope: 'DOMESTIC',
+    country: 'India',
+    state: 'Jammu & Kashmir',
+    shortIntro: 'Alpine valleys, Dal Lake shikaras, and scenic Himalayan itineraries.',
+    bestSeason: 'March to October (snow experiences in winter months)',
+    image: '/images/dest-kashmir.jpg',
+    attractions: ['Srinagar & Dal Lake', 'Gulmarg', 'Pahalgam', 'Sonamarg'],
+    experiences: ['Houseboat Stays', 'Family Sightseeing', 'Honeymoon Retreats'],
+    categories: ['Mountains', 'Honeymoon', 'Family'],
+  },
+  {
+    slug: 'kerala',
+    name: 'Kerala',
+    scope: 'DOMESTIC',
+    country: 'India',
+    state: 'Kerala',
+    shortIntro: 'Serene backwaters, misty tea plantations, and coastal wellness getaways.',
+    bestSeason: 'September to March',
+    image: '/images/dest-kerala.jpg',
+    attractions: ['Munnar Tea Gardens', 'Alleppey Backwaters', 'Thekkady', 'Kochi & Kovalam'],
+    experiences: ['Backwater Houseboats', 'Hill & Beach Combo', 'Family & Honeymoon Tours'],
+    categories: ['Nature', 'Honeymoon', 'Family'],
+  },
+  {
+    slug: 'ladakh',
+    name: 'Ladakh',
+    scope: 'DOMESTIC',
+    country: 'India',
+    state: 'Ladakh',
+    shortIntro: 'High-altitude mountain passes, monasteries, and dramatic trans-Himalayan landscapes.',
+    bestSeason: 'May to September',
+    image: '/images/dest-ladakh.jpg',
+    attractions: ['Leh Palace', 'Pangong Lake', 'Nubra Valley', 'Khardung La'],
+    experiences: ['Mountain Expeditions', 'Group Road Trips', 'Scenic Stays'],
+    categories: ['Adventure', 'Mountains', 'Group'],
+  },
+  {
+    slug: 'sikkim',
+    name: 'Sikkim',
+    scope: 'DOMESTIC',
+    country: 'India',
+    state: 'Sikkim',
+    shortIntro: 'Himalayan vistas, Gangtok culture, and paired Darjeeling tea-garden tours.',
+    bestSeason: 'March to May and October to December',
+    image: '/images/dest-sikkim.jpg',
+    attractions: ['Gangtok', 'Tsomgo Lake', 'Pelling', 'Darjeeling Tea Estates'],
+    experiences: ['Himalayan Sightseeing', 'Family Hill Tours', 'Monastery Trails'],
+    categories: ['Mountains', 'Family'],
+  },
+  {
+    slug: 'himachal-pradesh',
+    name: 'Himachal Pradesh',
+    scope: 'DOMESTIC',
+    country: 'India',
+    state: 'Himachal Pradesh',
+    shortIntro: 'Pine-clad valleys, mountain towns, and family or spiritual North India circuits.',
+    bestSeason: 'March to June and October to February',
+    image: '/images/dest-himachal.jpg',
+    attractions: ['Shimla', 'Manali', 'Dharamshala', 'Dalhousie'],
+    experiences: ['Mountain Retreats', 'Family Holidays', 'Adventure Activities'],
+    categories: ['Mountains', 'Family', 'Adventure'],
+  },
+  {
+    slug: 'andaman-and-nicobar',
+    name: 'Andaman and Nicobar',
+    scope: 'DOMESTIC',
+    country: 'India',
+    state: 'Andaman & Nicobar Islands',
+    shortIntro: 'Turquoise lagoons, coral reefs, and tranquil island escapes.',
+    bestSeason: 'October to May',
+    image: '/images/dest-andaman.jpg',
+    attractions: ['Port Blair', 'Havelock Island (Swaraj Dweep)', 'Neil Island (Shaheed Dweep)', 'Radhanagar Beach'],
+    experiences: ['Island Hopping', 'Snorkelling & Scuba Enquiries', 'Honeymoon Stays'],
+    categories: ['Beach', 'Honeymoon', 'Family'],
+  },
+  {
+    slug: 'rajasthan',
+    name: 'Rajasthan',
+    scope: 'DOMESTIC',
+    country: 'India',
+    state: 'Rajasthan',
+    shortIntro: 'Royal forts, desert camps, and heritage palace experiences.',
+    bestSeason: 'October to March',
+    image: '/images/dest-rajasthan.jpg',
+    attractions: ['Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer'],
+    experiences: ['Heritage Tours', 'Desert Camps', 'Family & Group Circuits'],
+    categories: ['Heritage', 'Family', 'Group'],
+  },
+  {
+    slug: 'dubai',
+    name: 'Dubai',
+    scope: 'INTERNATIONAL',
+    country: 'United Arab Emirates',
+    shortIntro: 'Modern skylines, desert safaris, and world-class family entertainment.',
+    bestSeason: 'November to March (check current UAE entry/visa rules before travel)',
+    attractions: ['Downtown Dubai', 'Dubai Marina', 'Desert Conservation Areas', 'Global Village'],
+    experiences: ['Desert Safaris', 'City Sightseeing', 'Family Theme Parks'],
+    categories: ['International', 'Family', 'Luxury'],
+  },
+  {
+    slug: 'maldives',
+    name: 'Maldives',
+    scope: 'INTERNATIONAL',
+    country: 'Maldives',
+    shortIntro: 'Overwater villas, turquoise atolls, and secluded island escapes.',
+    bestSeason: 'November to April (check current entry requirements before travel)',
+    image: '/images/dest-maldives.jpg',
+    attractions: ['Malé Atolls', 'Private Island Resorts', 'Coral Reef Lagoons'],
+    experiences: ['Resort & Villa Stays', 'Honeymoon Escapes', 'Seaplane/Speedboat Transfers'],
+    categories: ['International', 'Beach', 'Honeymoon', 'Luxury'],
+  },
+  {
+    slug: 'sri-lanka',
+    name: 'Sri Lanka',
+    scope: 'INTERNATIONAL',
+    country: 'Sri Lanka',
+    shortIntro: 'Cultural triangles, lush tea hills, and golden Indian Ocean coastlines.',
+    bestSeason: 'December to April (West/South), May to September (East)',
+    attractions: ['Colombo', 'Kandy', 'Nuwara Eliya', 'Bentota & Galle'],
+    experiences: ['Cultural & Scenic Circuits', 'Coastal Resorts', 'Family Tours'],
+    categories: ['International', 'Family', 'Culture'],
+  },
+  {
+    slug: 'seychelles',
+    name: 'Seychelles',
+    scope: 'INTERNATIONAL',
+    country: 'Seychelles',
+    shortIntro: 'Granite-boulder beaches and secluded tropical island sanctuaries.',
+    bestSeason: 'April to May and October to November',
+    attractions: ['Mahé', 'Praslin', 'La Digue'],
+    experiences: ['Island Hopping', 'Luxury Beachfront Stays', 'Romantic Getaways'],
+    categories: ['International', 'Beach', 'Honeymoon', 'Luxury'],
+  },
+  {
+    slug: 'russia',
+    name: 'Russia',
+    scope: 'INTERNATIONAL',
+    country: 'Russia',
+    shortIntro: 'Historic architecture, cultural landmarks, and curated city itineraries.',
+    bestSeason: 'May to September (verify current visa & travel advisories)',
+    attractions: ['Moscow', 'St. Petersburg'],
+    experiences: ['Cultural City Tours', 'Heritage Landmarks'],
+    categories: ['International', 'Culture'],
+  },
+  {
+    slug: 'thailand',
+    name: 'Thailand',
+    scope: 'INTERNATIONAL',
+    country: 'Thailand',
+    shortIntro: 'Vibrant cities, island hopping, and tropical resort holidays.',
+    bestSeason: 'November to February',
+    attractions: ['Bangkok', 'Phuket', 'Krabi', 'Pattaya'],
+    experiences: ['Island Tours', 'Family & Group Holidays', 'Beach Resorts'],
+    categories: ['International', 'Beach', 'Family', 'Group'],
+  },
+  {
+    slug: 'singapore',
+    name: 'Singapore',
+    scope: 'INTERNATIONAL',
+    country: 'Singapore',
+    shortIntro: 'World-class attractions, botanical gardens, and family city breaks.',
+    bestSeason: 'Year-round (check current entry requirements)',
+    attractions: ['Marina Bay', 'Sentosa Island', 'Gardens by the Bay', 'Singapore Zoo'],
+    experiences: ['Family City Breaks', 'Cruise + City Combos'],
+    categories: ['International', 'Family'],
+  },
+];
+
+export const INITIAL_PACKAGES: PackageItem[] = [
+  {
+    slug: 'goa-staycation-offer',
+    name: 'Goa Staycation Offer',
+    destinationSlug: 'goa',
+    destinationName: 'Goa',
+    category: 'Staycation',
+    shortDescription: 'Relaxed Goa staycation package. Exact pricing, dates, and inclusions are confirmed upon owner verification and enquiry.',
+    priceUnit: PriceUnit.CUSTOM_QUOTE,
+    status: ProductStatus.DRAFT,
+    highlights: ['Enquiry-based dates', 'Resort or villa options', 'Customizable transfers'],
+  },
+  {
+    slug: 'sikkim-gangtok-darjeeling-tour',
+    name: 'Sikkim — Gangtok and Darjeeling Tour',
+    destinationSlug: 'sikkim',
+    destinationName: 'Sikkim',
+    category: 'Family & Scenic',
+    shortDescription: 'Combined Gangtok and Darjeeling Himalayan circuit. Pricing, duration, and inclusions await owner confirmation.',
+    priceUnit: PriceUnit.CUSTOM_QUOTE,
+    status: ProductStatus.DRAFT,
+    highlights: ['Gangtok & Darjeeling coverage', 'Private cab options', 'Customizable hotel tier'],
+  },
+  {
+    slug: 'magnificent-kerala',
+    name: 'Magnificent Kerala',
+    destinationSlug: 'kerala',
+    destinationName: 'Kerala',
+    category: 'Family & Honeymoon',
+    shortDescription: 'Backwaters, tea hills, and coastal Kerala holiday. Pricing and day-by-day itinerary await owner confirmation.',
+    priceUnit: PriceUnit.CUSTOM_QUOTE,
+    status: ProductStatus.DRAFT,
+    highlights: ['Hills & backwaters', 'Houseboat option', 'Tailored for families & couples'],
+  },
+  {
+    slug: 'golden-temple-and-vaishno-devi-trip',
+    name: 'Golden Temple and Vaishno Devi Trip',
+    destinationSlug: 'himachal-pradesh',
+    destinationName: 'Amritsar & Katra',
+    category: 'Religious & Family',
+    shortDescription: 'Spiritual journey covering Golden Temple (Amritsar) and Vaishno Devi. Dates and pricing await owner confirmation.',
+    priceUnit: PriceUnit.CUSTOM_QUOTE,
+    status: ProductStatus.DRAFT,
+    highlights: ['Family-friendly pacing', 'Assistance with stays & transfers', 'Custom departure city'],
+  },
+];

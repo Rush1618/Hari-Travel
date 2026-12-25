@@ -1,0 +1,11 @@
+node_modules
+.next
+dist
+build
+.env
+.env.local
+storage/private/*
+storage/public/*
+!storage/**/.gitkeep
+*.log
+coverage
