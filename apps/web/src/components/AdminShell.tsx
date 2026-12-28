@@ -3,13 +3,14 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { BarChart3, ClipboardList, Compass, LogOut, Package, ShieldAlert, Users } from 'lucide-react';
+import { BarChart3, ClipboardList, Compass, LogOut, Package, Share2, ShieldAlert, Users } from 'lucide-react';
 
 const NAV_ITEMS = [
   { href: '/admin', label: 'Business overview', icon: BarChart3 },
   { href: '/admin/employees', label: 'Employees & roles', icon: Users },
   { href: '/admin/catalog', label: 'Catalog & CMS', icon: Package },
   { href: '/admin/bookings', label: 'Bookings & payments', icon: ClipboardList },
+  { href: '/admin/social', label: 'Facebook sync', icon: Share2 },
   { href: '/admin/audit-logs', label: 'Audit logs', icon: ShieldAlert },
 ];
 

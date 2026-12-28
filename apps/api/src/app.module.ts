@@ -10,6 +10,7 @@ import { CustomerModule } from './customer/customer.module';
 import { CrmModule } from './crm/crm.module';
 import { AdminModule } from './admin/admin.module';
 import { PaymentsModule } from './payments/payments.module';
+import { SocialModule } from './social/social.module';
 import { HealthController } from './health.controller';
 
 @Module({
@@ -29,6 +30,7 @@ import { HealthController } from './health.controller';
     CrmModule,
     AdminModule,
     PaymentsModule,
+    SocialModule,
   ],
   controllers: [HealthController],
   providers: [

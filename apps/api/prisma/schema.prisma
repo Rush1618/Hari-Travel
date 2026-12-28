@@ -402,3 +402,19 @@ model ConsentRecord {
   recordedAt  DateTime @default(now())
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
+
+model SocialPost {
+  id                String   @id @default(cuid())
+  platform          String   @default("FACEBOOK")
+  externalPostId    String   @unique
+  message           String
+  mediaUrl          String?
+  permalinkUrl      String?
+  publishedAt       DateTime
+  isPublishedOnSite Boolean  @default(true)
+  syncedAt          DateTime @default(now())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([isPublishedOnSite, publishedAt])
+}

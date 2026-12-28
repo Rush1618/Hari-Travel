@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { EnquiryForm } from '@/components/EnquiryForm';
+import { SocialUpdatesFeed } from '@/components/SocialUpdatesFeed';
 import { DESTINATIONS, INITIAL_PACKAGES } from '@/lib/catalog';
 import { ArrowRight, Compass, Home, MapPin, Search, ShieldCheck } from 'lucide-react';
 
@@ -351,6 +352,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Synced Facebook Updates */}
+      <SocialUpdatesFeed />
 
       {/* Custom Travel Enquiry Section */}
       <section className="relative overflow-hidden py-16">
