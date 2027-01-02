@@ -1,42 +1,46 @@
+import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { FaqAccordion } from '@/components/FaqAccordion';
+import { ArrowRight } from 'lucide-react';
 
 export const metadata = {
   title: 'Frequently Asked Questions — Hari Holiday Home',
 };
 
-const FAQS = [
-  {
-    q: 'How does the enquiry and booking process work?',
-    a: 'Submit an enquiry with your destination, preferred dates, and group size. You receive a reference number immediately, and a travel consultant prepares an itemized quotation for your review in My Trips before any payment is requested.',
-  },
-  {
-    q: 'Are prices shown on draft packages final?',
-    a: 'Draft or unverified packages show "Custom Quote" until pricing, dates, and inclusions are confirmed by the business owner and matched to live supplier availability.',
-  },
-  {
-    q: 'When is my booking officially confirmed?',
-    a: 'After your online payment is verified by our backend, our operations team secures supplier confirmation (hotels, transport, villas, or cruise). Your booking moves to Booking Confirmed and vouchers become available once supplier confirmation is recorded.',
-  },
-  {
-    q: 'Can I book private villas for family celebrations?',
-    a: 'Yes. Submit your occasion, guest count, and dates via our Villas or Farmhouses page. Event permissions and property rules are always confirmed with the property owner prior to booking.',
-  },
-];
-
 export default function FaqPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)]">
       <Navbar />
-      <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
-        <h1 className="text-3xl sm:text-4xl font-bold">Frequently Asked Questions</h1>
-        <div className="mt-8 space-y-4">
-          {FAQS.map((item) => (
-            <div key={item.q} className="rounded-xl bg-white border border-[var(--border-default)] p-6">
-              <h2 className="font-bold text-lg text-[var(--text-primary)]">{item.q}</h2>
-              <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">{item.a}</p>
+      <section className="relative overflow-hidden bg-[var(--bg-ink)] text-white py-14">
+        <img src="/images/dest-himachal.jpg" alt="Himachal mountain valley" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+        <div className="relative max-w-4xl mx-auto px-6">
+          <p className="text-xs font-mono text-amber-300">Help &amp; Policies</p>
+          <h1 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight">Frequently asked questions</h1>
+          <p className="mt-2 text-sm text-stone-200">
+            Clear answers on custom quotes, supplier confirmations, villa celebrations, and payment options.
+          </p>
+        </div>
+      </section>
+
+      <main id="main-content" className="flex-1 w-full">
+        <FaqAccordion title="Booking, quotes &amp; payments" />
+
+        <div className="max-w-4xl mx-auto px-6 pb-16">
+          <div className="rounded-2xl bg-white border border-[var(--border-default)] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 className="font-semibold text-base">Still have a question about your trip?</h2>
+              <p className="text-xs text-[var(--text-secondary)] mt-1">
+                Send your dates and preferences directly to our travel desk.
+              </p>
             </div>
-          ))}
+            <Link
+              href="/enquire"
+              className="min-h-[44px] inline-flex items-center gap-2 rounded-lg bg-[var(--brand-primary)] text-white text-sm font-medium px-5 py-2.5 shrink-0"
+            >
+              Enquire now <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </main>
       <Footer />

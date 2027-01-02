@@ -16,10 +16,8 @@ export default function MyPaymentsPage() {
   const [bookings, setBookings] = useState<BookingPaymentSummary[]>([]);
 
   useEffect(() => {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-    fetch(`${apiBase}/customer/bookings`, { headers: { Authorization: `Bearer ${token}` } })
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+    fetch(`${apiBase}/customer/bookings`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : []))
       .then(setBookings)
       .catch(() => {});

@@ -31,10 +31,8 @@ export default function AdminSocialSyncPage() {
   const [syncing, setSyncing] = useState(false);
 
   function loadPosts() {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-    fetch(`${apiBase}/admin/social/posts`, { headers: { Authorization: `Bearer ${token}` } })
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+    fetch(`${apiBase}/admin/social/posts`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d) {
@@ -50,15 +48,13 @@ export default function AdminSocialSyncPage() {
   }, []);
 
   async function syncNow() {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
     setSyncing(true);
     setStatusMsg('');
     try {
-      const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
       const res = await fetch(`${apiBase}/admin/social/facebook/sync`, {
         method: 'POST',
-        headers: { Authorization: `Bearer ${token}` },
+        credentials: 'include',
       });
       const j = await res.json();
       if (!res.ok) {
@@ -74,12 +70,10 @@ export default function AdminSocialSyncPage() {
 
   async function addManual(e: React.FormEvent) {
     e.preventDefault();
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     const res = await fetch(`${apiBase}/admin/social/posts`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ message, mediaUrl: mediaUrl || undefined, permalinkUrl: permalinkUrl || undefined }),
     });
     if (res.ok) {
@@ -92,12 +86,10 @@ export default function AdminSocialSyncPage() {
   }
 
   async function toggleVisibility(id: string, isPublishedOnSite: boolean) {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     const res = await fetch(`${apiBase}/admin/social/posts/${id}/visibility`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ isPublishedOnSite }),
     });
     if (res.ok) loadPosts();
@@ -122,7 +114,7 @@ export default function AdminSocialSyncPage() {
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
             Set <code className="font-mono bg-[var(--bg-canvas)] px-1.5 py-0.5 rounded">FACEBOOK_PAGE_ID</code> and{' '}
             <code className="font-mono bg-[var(--bg-canvas)] px-1.5 py-0.5 rounded">FACEBOOK_PAGE_ACCESS_TOKEN</code> in{' '}
-            <code className="font-mono bg-[var(--bg-canvas)] px-1.5 py-0.5 rounded">apps/api/.env</code> to sync posts directly from your Facebook Page.
+            <code className="font-mono bg-[var(--bg-canvas)] px-1.5 py-0.5 rounded">apps/web/.env.local</code> to sync posts directly from your Facebook Page, or add a post manually below.
           </p>
           <button
             type="button"

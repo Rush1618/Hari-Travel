@@ -23,10 +23,8 @@ export default function AdminEmployeesPage() {
   const [msg, setMsg] = useState('');
 
   function loadEmployees() {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-    fetch(`${apiBase}/admin/employees`, { headers: { Authorization: `Bearer ${token}` } })
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+    fetch(`${apiBase}/admin/employees`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : []))
       .then(setEmployees)
       .catch(() => {});
@@ -38,12 +36,10 @@ export default function AdminEmployeesPage() {
 
   async function createEmployee(e: React.FormEvent) {
     e.preventDefault();
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     const res = await fetch(`${apiBase}/admin/employees`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ fullName, email, employeeCode, department, roleCode, password }),
     });
     const j = await res.json();

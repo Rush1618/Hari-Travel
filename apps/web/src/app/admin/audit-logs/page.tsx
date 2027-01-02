@@ -17,10 +17,8 @@ export default function AdminAuditLogsPage() {
   const [logs, setLogs] = useState<AuditRow[]>([]);
 
   useEffect(() => {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-    fetch(`${apiBase}/admin/audit-logs`, { headers: { Authorization: `Bearer ${token}` } })
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+    fetch(`${apiBase}/admin/audit-logs`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : []))
       .then(setLogs)
       .catch(() => {});

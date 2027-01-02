@@ -22,10 +22,8 @@ export default function AgentOverviewPage() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-    fetch(`${apiBase}/crm/overview`, { headers: { Authorization: `Bearer ${token}` } })
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+    fetch(`${apiBase}/crm/overview`, { credentials: 'include' })
       .then(async (r) => {
         const j = await r.json();
         if (!r.ok) throw new Error(j.message || 'Unable to load CRM overview.');

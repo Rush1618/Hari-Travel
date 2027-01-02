@@ -22,10 +22,8 @@ export default function AdminCatalogPage() {
   const [msg, setMsg] = useState('');
 
   function loadCatalog() {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-    fetch(`${apiBase}/admin/catalog`, { headers: { Authorization: `Bearer ${token}` } })
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+    fetch(`${apiBase}/admin/catalog`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : null))
       .then((data: CatalogData | null) => {
         setCatalog(data);
@@ -42,12 +40,10 @@ export default function AdminCatalogPage() {
   }, []);
 
   async function setPkgStatus(id: string, status: string) {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     const res = await fetch(`${apiBase}/admin/packages/${id}/status`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status }),
     });
     if (res.ok) loadCatalog();
@@ -55,12 +51,10 @@ export default function AdminCatalogPage() {
 
   async function createPackage(e: React.FormEvent) {
     e.preventDefault();
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     const res = await fetch(`${apiBase}/admin/packages`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: pkgName, destinationId: pkgDestId, category: pkgCategory, shortDescription: pkgDesc }),
     });
     if (res.ok) {
@@ -73,12 +67,10 @@ export default function AdminCatalogPage() {
 
   async function createProperty(e: React.FormEvent) {
     e.preventDefault();
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     const res = await fetch(`${apiBase}/admin/properties`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: villaName, destinationId: villaDestId, propertyType: villaType }),
     });
     if (res.ok) {

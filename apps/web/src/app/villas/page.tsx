@@ -25,9 +25,9 @@ export default function VillasPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-xl bg-white border border-slate-900/10 overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-7 flex flex-col">
+            <div className="h-full rounded-xl bg-white border border-slate-900/10 overflow-hidden flex flex-col">
               <div className="aspect-video w-full overflow-hidden bg-slate-100">
                 <img
                   src="/images/villa-panchgani.jpg"
@@ -64,8 +64,9 @@ export default function VillasPage() {
             </div>
           </div>
 
-          <div>
+          <div className="lg:col-span-5">
             <EnquiryForm
+              compact
               defaultAccommodation={AccommodationType.VILLA}
               defaultCategory="Villa / Family Stay"
               title="Villa Availability Enquiry"

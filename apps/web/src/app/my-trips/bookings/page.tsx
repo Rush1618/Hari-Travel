@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { CustomerShell } from '@/components/CustomerShell';
+import { PortalStatusBadge } from '@/components/PortalStatusBadge';
 
 interface BookingItem {
   id: string;
@@ -18,10 +19,8 @@ export default function MyBookingsPage() {
   const [bookings, setBookings] = useState<BookingItem[]>([]);
 
   useEffect(() => {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-    fetch(`${apiBase}/customer/bookings`, { headers: { Authorization: `Bearer ${token}` } })
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+    fetch(`${apiBase}/customer/bookings`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : []))
       .then(setBookings)
       .catch(() => {});
@@ -29,8 +28,8 @@ export default function MyBookingsPage() {
 
   return (
     <CustomerShell title="My bookings">
-      <div className="rounded-xl bg-white border border-[var(--border-default)] overflow-hidden">
-        <table className="w-full text-left text-sm">
+      <div className="rounded-xl bg-white border border-[var(--border-default)] overflow-x-auto">
+        <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="bg-[var(--bg-subtle)] text-xs text-[var(--text-secondary)]">
             <tr>
               <th className="p-4 font-medium">Booking ref</th>
@@ -51,7 +50,7 @@ export default function MyBookingsPage() {
                   <td className="p-4 tabular-nums">₹{(b.totalAmountPaise / 100).toLocaleString('en-IN')}</td>
                   <td className="p-4 tabular-nums">₹{(b.paidAmountPaise / 100).toLocaleString('en-IN')}</td>
                   <td className="p-4 tabular-nums">₹{(b.balanceAmountPaise / 100).toLocaleString('en-IN')}</td>
-                  <td className="p-4 font-mono text-xs">{b.status}</td>
+                  <td className="p-4"><PortalStatusBadge status={b.status} /></td>
                   <td className="p-4">
                     <Link href={`/my-trips/bookings/${b.id}`} className="text-[var(--brand-primary)] font-medium hover:underline">
                       View

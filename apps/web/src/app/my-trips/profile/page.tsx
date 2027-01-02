@@ -10,10 +10,8 @@ export default function MyProfilePage() {
   const [msg, setMsg] = useState('');
 
   useEffect(() => {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-    fetch(`${apiBase}/customer/dashboard`, { headers: { Authorization: `Bearer ${token}` } })
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+    fetch(`${apiBase}/customer/dashboard`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d?.profile) {
@@ -27,12 +25,10 @@ export default function MyProfilePage() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     const res = await fetch(`${apiBase}/customer/profile`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ fullName, preferredCity, phone }),
     });
     if (res.ok) setMsg('Profile updated.');

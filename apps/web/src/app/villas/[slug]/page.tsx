@@ -18,8 +18,8 @@ export default function VillaDetailPage() {
           <Link href="/villas" className="hover:underline">Villas & Holiday Homes</Link> / <span>Panchgani Luxury 3 BHK Villa</span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 rounded-2xl bg-white border border-slate-900/10 overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-7 rounded-2xl bg-white border border-slate-900/10 overflow-hidden flex flex-col">
             <div className="aspect-video w-full overflow-hidden bg-slate-100">
               <img
                 src="/images/villa-panchgani.jpg"
@@ -44,8 +44,9 @@ export default function VillaDetailPage() {
             </div>
           </div>
 
-          <div>
+          <div className="lg:col-span-5">
             <EnquiryForm
+              compact
               defaultDestination="Panchgani, Maharashtra"
               defaultAccommodation={AccommodationType.VILLA}
               defaultCategory="Villa Stay"

@@ -25,11 +25,9 @@ export default function BookingDetailPage() {
   const [msg, setMsg] = useState('');
 
   function loadBooking() {
-    const token = localStorage.getItem('hhh_token');
-    if (!token || !params?.id) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     fetch(`${apiBase}/customer/bookings/${params.id}`, {
-      headers: { Authorization: `Bearer ${token}` },
+      credentials: 'include',
     })
       .then((r) => (r.ok ? r.json() : null))
       .then((b) => {
@@ -47,12 +45,11 @@ export default function BookingDetailPage() {
 
   async function submitManualPayment(e: React.FormEvent) {
     e.preventDefault();
-    const token = localStorage.getItem('hhh_token');
-    if (!token || !booking) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    if (!booking) return;
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     const res = await fetch(`${apiBase}/payments/manual`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         bookingId: booking.id,
         amountPaise: Math.round(Number(payAmountInr) * 100),
@@ -69,12 +66,11 @@ export default function BookingDetailPage() {
 
   async function submitCancel(e: React.FormEvent) {
     e.preventDefault();
-    const token = localStorage.getItem('hhh_token');
-    if (!token || !booking) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    if (!booking) return;
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     const res = await fetch(`${apiBase}/customer/bookings/${booking.id}/cancel-request`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ reason }),
     });
     if (res.ok) {

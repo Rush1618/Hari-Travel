@@ -14,9 +14,9 @@ export default function CordeliaCruisePage() {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-6">
-            <div className="rounded-2xl bg-white border border-slate-900/10 overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-7 flex flex-col">
+            <div className="h-full rounded-2xl bg-white border border-slate-900/10 overflow-hidden flex flex-col">
               <div className="aspect-video w-full overflow-hidden bg-slate-100">
                 <img
                   src="/images/cruise-cordelia.jpg"
@@ -43,8 +43,9 @@ export default function CordeliaCruisePage() {
             </div>
           </div>
 
-          <div>
+          <div className="lg:col-span-5">
             <EnquiryForm
+              compact
               defaultDestination="Cordelia Cruises"
               defaultAccommodation={AccommodationType.CRUISE}
               defaultCategory="Cruise"

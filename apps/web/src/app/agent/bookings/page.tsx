@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { AgentShell } from '@/components/AgentShell';
+import { PortalStatusBadge } from '@/components/PortalStatusBadge';
 
 interface BookingRow {
   id: string;
@@ -21,10 +22,8 @@ export default function AgentBookingsPage() {
   const [msg, setMsg] = useState('');
 
   function loadBookings() {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-    fetch(`${apiBase}/crm/bookings`, { headers: { Authorization: `Bearer ${token}` } })
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+    fetch(`${apiBase}/crm/bookings`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : []))
       .then(setBookings)
       .catch(() => {});
@@ -36,12 +35,10 @@ export default function AgentBookingsPage() {
 
   async function addSupplierRef(e: React.FormEvent) {
     e.preventDefault();
-    const token = localStorage.getItem('hhh_token');
-    if (!token || !selectedId) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     const res = await fetch(`${apiBase}/crm/bookings/${selectedId}/supplier-reservations`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ supplierName, confirmationRef }),
     });
     if (res.ok) {
@@ -53,12 +50,10 @@ export default function AgentBookingsPage() {
   }
 
   async function confirmBooking(id: string) {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     const res = await fetch(`${apiBase}/crm/bookings/${id}/status`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ toStatus: 'BOOKING_CONFIRMED', reason: 'Supplier confirmation verified' }),
     });
     const j = await res.json();
@@ -96,11 +91,11 @@ export default function AgentBookingsPage() {
                     ₹{(b.totalAmountPaise / 100).toLocaleString('en-IN')} / ₹{(b.paidAmountPaise / 100).toLocaleString('en-IN')}
                   </td>
                   <td className="p-4 text-xs font-mono">
-                    {b.supplierReservations.length
-                      ? b.supplierReservations.map((s) => `${s.supplierName}:${s.confirmationRef}`).join(', ')
+                    {(b.supplierReservations ?? []).length
+                      ? (b.supplierReservations ?? []).map((s) => `${s.supplierName}:${s.confirmationRef}`).join(', ')
                       : 'Pending'}
                   </td>
-                  <td className="p-4 font-mono text-xs">{b.status}</td>
+                  <td className="p-4"><PortalStatusBadge status={b.status} /></td>
                   <td className="p-4 flex gap-2">
                     <button
                       type="button"

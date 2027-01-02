@@ -22,11 +22,9 @@ export default function AgentLeadsPage() {
   const [q, setQ] = useState('');
 
   function loadLeads(search = '') {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     fetch(`${apiBase}/crm/leads?q=${encodeURIComponent(search)}`, {
-      headers: { Authorization: `Bearer ${token}` },
+      credentials: 'include',
     })
       .then((r) => (r.ok ? r.json() : []))
       .then(setLeads)
@@ -38,12 +36,10 @@ export default function AgentLeadsPage() {
   }, []);
 
   async function updateStatus(id: string, status: string) {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     const res = await fetch(`${apiBase}/crm/leads/${id}/status`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status }),
     });
     if (res.ok) loadLeads(q);

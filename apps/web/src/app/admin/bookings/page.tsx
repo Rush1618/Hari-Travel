@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { AdminShell } from '@/components/AdminShell';
+import { PortalStatusBadge } from '@/components/PortalStatusBadge';
 
 interface AdminBookingRow {
   id: string;
@@ -20,10 +21,8 @@ export default function AdminBookingsPage() {
   const [msg, setMsg] = useState('');
 
   function loadBookings() {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-    fetch(`${apiBase}/admin/bookings`, { headers: { Authorization: `Bearer ${token}` } })
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+    fetch(`${apiBase}/admin/bookings`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : []))
       .then(setBookings)
       .catch(() => {});
@@ -34,12 +33,10 @@ export default function AdminBookingsPage() {
   }, []);
 
   async function verifyManual(orderId: string, approve: boolean) {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     const res = await fetch(`${apiBase}/payments/manual/${orderId}/verify`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ approve }),
     });
     if (res.ok) {
@@ -75,7 +72,7 @@ export default function AdminBookingsPage() {
                     ₹{(b.totalAmountPaise / 100).toLocaleString('en-IN')} / ₹{(b.paidAmountPaise / 100).toLocaleString('en-IN')} / ₹{(b.balanceAmountPaise / 100).toLocaleString('en-IN')}
                   </td>
                   <td className="p-4 space-y-2">
-                    {b.paymentOrders
+                    {(b.paymentOrders ?? [])
                       .filter((p) => p.status === 'PENDING_VERIFICATION')
                       .map((p) => (
                         <div key={p.id} className="flex items-center gap-2 text-xs">
@@ -88,11 +85,11 @@ export default function AdminBookingsPage() {
                           </button>
                         </div>
                       ))}
-                    {!b.paymentOrders.some((p) => p.status === 'PENDING_VERIFICATION') && (
+                    {!(b.paymentOrders ?? []).some((p) => p.status === 'PENDING_VERIFICATION') && (
                       <span className="text-xs text-[var(--text-muted)]">None pending</span>
                     )}
                   </td>
-                  <td className="p-4 font-mono text-xs">{b.status}</td>
+                  <td className="p-4"><PortalStatusBadge status={b.status} /></td>
                 </tr>
               ))
             ) : (

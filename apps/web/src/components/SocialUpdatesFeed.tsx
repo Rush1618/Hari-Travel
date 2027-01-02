@@ -15,7 +15,7 @@ export function SocialUpdatesFeed() {
   const [posts, setPosts] = useState<PublicSocialPost[]>([]);
 
   useEffect(() => {
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     fetch(`${apiBase}/public/social-posts`)
       .then((r) => (r.ok ? r.json() : []))
       .then((rows) => {

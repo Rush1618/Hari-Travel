@@ -18,10 +18,8 @@ export default function MyEnquiriesPage() {
   const [items, setItems] = useState<EnquiryItem[]>([]);
 
   useEffect(() => {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-    fetch(`${apiBase}/customer/enquiries`, { headers: { Authorization: `Bearer ${token}` } })
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+    fetch(`${apiBase}/customer/enquiries`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : []))
       .then(setItems)
       .catch(() => {});
@@ -29,8 +27,8 @@ export default function MyEnquiriesPage() {
 
   return (
     <CustomerShell title="My enquiries">
-      <div className="rounded-xl bg-white border border-[var(--border-default)] overflow-hidden">
-        <table className="w-full text-left text-sm">
+      <div className="rounded-xl bg-white border border-[var(--border-default)] overflow-x-auto">
+        <table className="w-full min-w-[560px] text-left text-sm">
           <thead className="bg-[var(--bg-subtle)] text-xs text-[var(--text-secondary)]">
             <tr>
               <th className="p-4 font-medium">Reference</th>

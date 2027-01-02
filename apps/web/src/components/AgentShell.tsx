@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Briefcase, ClipboardList, Compass, LogOut, Receipt, Users } from 'lucide-react';
+import { Briefcase, ClipboardList, Compass, LogOut, Menu, Receipt, Users, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { href: '/agent', label: 'Overview', icon: Briefcase },
@@ -16,46 +16,56 @@ export function AgentShell({ title, children }: { title: string; children: React
   const pathname = usePathname();
   const router = useRouter();
   const [staffName, setStaffName] = useState<string>('');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   useEffect(() => {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) {
-      router.replace('/login');
-      return;
-    }
-    try {
-      const raw = localStorage.getItem('hhh_user');
-      if (raw) {
-        const u = JSON.parse(raw);
-        const roles: string[] = u.roles || [];
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+    fetch(`${apiBase}/auth/me`, { credentials: 'include' })
+      .then(async (r) => {
+        if (!r.ok) {
+          router.replace('/login');
+          return;
+        }
+        const data = await r.json();
+        const roles: string[] = data.user?.roles || [];
         if (roles.length === 1 && roles[0] === 'CUSTOMER') {
           router.replace('/my-trips');
           return;
         }
-        setStaffName(u.fullName || u.email || 'Consultant');
-      }
-    } catch {
-      setStaffName('Consultant');
-    }
+        setStaffName(data.user?.email || 'Consultant');
+      })
+      .catch(() => router.replace('/login'));
   }, [router]);
 
-  function handleLogout() {
-    localStorage.removeItem('hhh_token');
-    localStorage.removeItem('hhh_user');
+  async function handleLogout() {
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+    await fetch(`${apiBase}/auth/logout`, { method: 'POST', credentials: 'include' }).catch(() => {});
     router.push('/login');
   }
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      <aside className="w-full lg:w-64 bg-[#142226] text-stone-200 p-4 flex flex-col justify-between">
+      <aside className="w-full lg:w-64 lg:shrink-0 bg-[#142226] text-stone-200 p-4 flex flex-col justify-between">
         <div>
-          <Link href="/" className="flex items-center gap-2 px-2 py-2 font-semibold text-base text-white">
-            <Compass className="w-5 h-5 text-amber-400" strokeWidth={1.5} />
-            <span>Hari Holiday Home</span>
-          </Link>
-          <p className="px-2 mt-1 text-xs font-mono text-stone-400">Employee CRM</p>
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <Link href="/" className="flex items-center gap-2 px-2 py-1 font-semibold text-base text-white">
+                <Compass className="w-5 h-5 text-amber-400" strokeWidth={1.5} />
+                <span>Hari Holiday Home</span>
+              </Link>
+              <p className="px-2 mt-0.5 text-xs font-mono text-stone-400">Employee CRM</p>
+            </div>
+            <button
+              type="button"
+              aria-label="Toggle CRM menu"
+              onClick={() => setMobileNavOpen((v) => !v)}
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg border border-white/15 text-stone-200 hover:bg-white/10"
+            >
+              {mobileNavOpen ? <X className="w-5 h-5" strokeWidth={1.5} /> : <Menu className="w-5 h-5" strokeWidth={1.5} />}
+            </button>
+          </div>
 
-          <nav className="mt-6 space-y-1">
+          <nav className={`${mobileNavOpen ? 'block' : 'hidden'} lg:block mt-4 lg:mt-6 space-y-1`}>
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href;
@@ -63,7 +73,8 @@ export function AgentShell({ title, children }: { title: string; children: React
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-2.5 h-9 px-3 rounded-lg text-sm font-medium transition-colors ${
+                  onClick={() => setMobileNavOpen(false)}
+                  className={`flex items-center gap-2.5 min-h-[44px] px-3 rounded-lg text-sm font-medium transition-colors ${
                     active ? 'bg-white/15 text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white'
                   }`}
                 >
@@ -75,12 +86,12 @@ export function AgentShell({ title, children }: { title: string; children: React
           </nav>
         </div>
 
-        <div className="pt-4 mt-6 border-t border-white/10 space-y-2">
+        <div className={`${mobileNavOpen ? 'block' : 'hidden'} lg:block pt-4 mt-4 lg:mt-6 border-t border-white/10 space-y-2`}>
           {staffName && <p className="px-2 text-xs text-stone-400 truncate">{staffName}</p>}
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center gap-2 h-9 px-3 rounded-lg text-sm font-medium text-stone-300 hover:bg-white/10 hover:text-white transition-colors"
+            className="w-full flex items-center gap-2 min-h-[44px] px-3 rounded-lg text-sm font-medium text-stone-300 hover:bg-white/10 hover:text-white transition-colors"
           >
             <LogOut className="w-4 h-4" strokeWidth={1.5} /> Sign out
           </button>
@@ -88,13 +99,13 @@ export function AgentShell({ title, children }: { title: string; children: React
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 bg-white border-b border-[var(--border-default)] px-6 flex items-center justify-between">
-          <h1 className="text-lg font-semibold">{title}</h1>
-          <Link href="/admin" className="text-xs font-medium text-[var(--brand-primary)] hover:underline">
+        <header className="min-h-16 bg-white border-b border-[var(--border-default)] px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+          <h1 className="text-base sm:text-lg font-semibold truncate">{title}</h1>
+          <Link href="/admin" className="shrink-0 min-h-[44px] inline-flex items-center text-xs font-medium text-[var(--brand-primary)] hover:underline">
             Admin console →
           </Link>
         </header>
-        <main className="flex-1 p-6 max-w-7xl w-full">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 max-w-7xl w-full">{children}</main>
       </div>
     </div>
   );

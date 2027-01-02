@@ -3,373 +3,437 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { SocialUpdatesFeed } from '@/components/SocialUpdatesFeed';
+import { DestinationExplorer } from '@/components/DestinationExplorer';
+import { SignatureEscapes } from '@/components/SignatureEscapes';
+import { HolidayJourneyStepper } from '@/components/HolidayJourneyStepper';
+import { FaqAccordion } from '@/components/FaqAccordion';
+import { HeroBackgroundCarousel } from '@/components/HeroBackgroundCarousel';
+import { ScrollReveal } from '@/components/ScrollReveal';
+import { DestinationMarquee } from '@/components/DestinationMarquee';
 import { DESTINATIONS, INITIAL_PACKAGES } from '@/lib/catalog';
-import { ArrowRight, Compass, Home, MapPin, Search, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, Compass, Home, Search, ShieldCheck } from 'lucide-react';
+
+const TRAVEL_THEMES = [
+  {
+    label: 'Family holidays',
+    subtitle: 'All-age pacing and comfort',
+    href: '/enquire?category=Family',
+    image: '/images/dest-kerala.jpg',
+  },
+  {
+    label: 'Honeymoon escapes',
+    subtitle: 'Secluded resorts and lagoons',
+    href: '/enquire?category=Honeymoon',
+    image: '/images/dest-maldives.jpg',
+  },
+  {
+    label: 'Weekend villas',
+    subtitle: 'Private 3 BHK+ stays',
+    href: '/villas',
+    image: '/images/villa-panchgani.jpg',
+  },
+  {
+    label: 'Mountain expeditions',
+    subtitle: 'Ladakh, Kashmir and Sikkim',
+    href: '/destinations/ladakh',
+    image: '/images/dest-himachal.jpg',
+  },
+  {
+    label: 'Island and beach',
+    subtitle: 'Goa and Andaman coves',
+    href: '/destinations/andaman-and-nicobar',
+    image: '/images/dest-andaman.jpg',
+  },
+  {
+    label: 'Sea and cruise holidays',
+    subtitle: 'Cordelia Cruises desk',
+    href: '/cruises/cordelia',
+    image: '/images/cruise-cordelia.jpg',
+  },
+];
 
 export default function HomePage() {
-  const domesticCount = DESTINATIONS.filter((d) => d.scope === 'DOMESTIC').length;
-  const internationalCount = DESTINATIONS.filter((d) => d.scope === 'INTERNATIONAL').length;
-  const featuredDestinations = DESTINATIONS.filter((d) => d.image).slice(0, 8);
-
   return (
     <div className="flex flex-col min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <Navbar />
+      <main id="main-content" className="flex-1">
+        {/* Responsive Full-Viewport Hero (clean un-zoomed photo ratio on mobile, full-bleed on desktop) */}
+        <section className="relative">
+          <div className="relative bg-[var(--bg-ink)] text-white overflow-hidden min-h-[430px] sm:min-h-[500px] lg:min-h-[100dvh] flex flex-col justify-end">
+            <HeroBackgroundCarousel />
 
-      {/* Scene Hero */}
-      <section className="relative overflow-hidden bg-[var(--bg-ink)] text-white">
-        <img
-          src="/images/hero-coast.jpg"
-          alt="Sunlit Indian coastline with turquoise water and palm trees"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(90deg, rgba(10, 25, 31, 0.82) 0%, rgba(10, 25, 31, 0.54) 55%, rgba(10, 25, 31, 0.14) 100%)',
-          }}
-        />
+            <div className="relative flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-[clamp(5.5rem,13dvh,9.5rem)] lg:pb-[clamp(1.75rem,4.5dvh,3.75rem)] flex flex-col justify-end gap-[clamp(1.75rem,5dvh,3.75rem)]">
+              <div className="max-w-2xl">
+                <h1 className="text-[2rem] sm:text-5xl lg:text-[clamp(2.8rem,4.2vw+1dvh,4.5rem)] font-medium tracking-[-0.02em] leading-[1.06] animate-rise-1">
+                  Holidays planned around <em className="italic text-amber-200 font-medium">your dates</em>
+                </h1>
+                <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-stone-200 leading-relaxed max-w-xl animate-rise-2">
+                  Domestic India and international tours, private luxury villas, and Cordelia Cruises with itemized INR quotations.
+                </p>
 
-        <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-16 lg:pt-28 lg:pb-20">
-          <div className="max-w-2xl">
-            <p className="text-xs font-mono text-slate-200 tracking-normal">
-              Hari Holiday Home · Domestic, International, Villas &amp; Cruises
-            </p>
-            <h1 className="mt-4 text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08]">
-              Holidays planned around your pace, your group, and your dates
-            </h1>
-            <p className="mt-5 text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
-              From Indian coastal and Himalayan circuits to private luxury villas, international getaways, and Cordelia Cruises—every itinerary is quoted transparently before you book.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                href="/destinations"
-                className="inline-flex items-center gap-2 rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium px-6 py-3 transition-colors"
+                <div className="mt-6 sm:mt-7 flex flex-row flex-wrap items-center gap-2.5 sm:gap-3.5 animate-rise-3">
+                  <Link
+                    href="/destinations"
+                    className="btn-shimmer group min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--brand-accent)] hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold px-5 sm:px-6 py-2.5 sm:py-3 transition-all duration-300 ease-out hover:-translate-y-0.5"
+                  >
+                    <span>Explore holidays</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={1.5} />
+                  </Link>
+                  <Link
+                    href="/custom-trip"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-white/14 hover:bg-white/24 backdrop-blur-sm text-white text-xs sm:text-sm font-medium px-4 sm:px-6 py-2.5 sm:py-3 border border-white/25 transition-all duration-300 ease-out hover:-translate-y-0.5"
+                  >
+                    Plan a custom trip
+                  </Link>
+                </div>
+              </div>
+
+              {/* Desktop Frosted Trip Finder Bar (inside hero) */}
+              <form
+                action="/search"
+                method="GET"
+                aria-label="Search holidays"
+                className="hidden lg:grid rounded-2xl bg-white/92 backdrop-blur-xl text-[var(--text-primary)] p-[clamp(1rem,2dvh,1.5rem)] shadow-2xl border border-white/40 grid-cols-5 gap-4 items-end animate-rise-4"
               >
-                Explore holidays <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-              </Link>
-              <Link
-                href="/custom-trip"
-                className="inline-flex items-center gap-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-medium px-6 py-3 border border-white/25 transition-colors"
-              >
-                Plan a custom trip
-              </Link>
+                <div>
+                  <label htmlFor="hero-search-dest" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
+                    Destination
+                  </label>
+                  <input
+                    id="hero-search-dest"
+                    name="q"
+                    placeholder="Goa, Kerala, Maldives"
+                    className="w-full min-h-[44px] h-[clamp(2.75rem,5.2dvh,3.25rem)] rounded-xl border border-[var(--border-default)] bg-white/90 px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--brand-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]/15"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="hero-search-from" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
+                    Departure city
+                  </label>
+                  <input
+                    id="hero-search-from"
+                    name="from"
+                    placeholder="Mumbai"
+                    className="w-full min-h-[44px] h-[clamp(2.75rem,5.2dvh,3.25rem)] rounded-xl border border-[var(--border-default)] bg-white/90 px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--brand-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]/15"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="hero-search-date" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
+                    Start date
+                  </label>
+                  <input
+                    id="hero-search-date"
+                    name="date"
+                    type="date"
+                    className="w-full min-h-[44px] h-[clamp(2.75rem,5.2dvh,3.25rem)] rounded-xl border border-[var(--border-default)] bg-white/90 px-3.5 text-sm tabular-nums text-[var(--text-primary)] transition-colors focus:border-[var(--brand-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]/15"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="hero-search-cat" className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
+                    Category
+                  </label>
+                  <select
+                    id="hero-search-cat"
+                    name="category"
+                    className="w-full min-h-[44px] h-[clamp(2.75rem,5.2dvh,3.25rem)] rounded-xl border border-[var(--border-default)] bg-white/90 px-3.5 text-sm text-[var(--text-primary)] transition-colors focus:border-[var(--brand-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]/15"
+                  >
+                    <option value="">All holidays</option>
+                    <option value="Family">Family</option>
+                    <option value="Honeymoon">Honeymoon</option>
+                    <option value="Villa">Villas and farmhouses</option>
+                    <option value="Cruise">Cruises</option>
+                    <option value="Adventure">Adventure</option>
+                  </select>
+                </div>
+                <button
+                  type="submit"
+                  className="btn-shimmer min-h-[44px] h-[clamp(2.75rem,5.2dvh,3.25rem)] rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer transition-all duration-300 ease-out hover:-translate-y-0.5"
+                >
+                  <Search className="w-4 h-4" strokeWidth={1.5} />
+                  <span>Search holidays</span>
+                </button>
+              </form>
             </div>
           </div>
 
-          {/* Search Panel rising from bottom edge */}
-          <form
-            action="/search"
-            method="GET"
-            className="mt-14 rounded-2xl bg-white text-slate-900 p-4 sm:p-5 border border-slate-900/10 shadow-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end"
-          >
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1.5">Destination</label>
-              <input
-                name="q"
-                placeholder="Goa, Kerala, Maldives"
-                className="w-full h-11 rounded-lg border border-slate-900/15 px-3 text-sm text-slate-900 placeholder:text-slate-400"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1.5">Departure city</label>
-              <input
-                name="from"
-                placeholder="Mumbai"
-                className="w-full h-11 rounded-lg border border-slate-900/15 px-3 text-sm text-slate-900 placeholder:text-slate-400"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1.5">Start date</label>
-              <input
-                name="date"
-                type="date"
-                className="w-full h-11 rounded-lg border border-slate-900/15 px-3 text-sm tabular-nums text-slate-900"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1.5">Category</label>
-              <select
-                name="category"
-                className="w-full h-11 rounded-lg border border-slate-900/15 px-3 text-sm bg-white text-slate-900"
-              >
-                <option value="">All holidays</option>
-                <option value="Family">Family</option>
-                <option value="Honeymoon">Honeymoon</option>
-                <option value="Villa">Villas &amp; farmhouses</option>
-                <option value="Cruise">Cruises</option>
-                <option value="Adventure">Adventure</option>
-              </select>
-            </div>
-            <button
-              type="submit"
-              className="h-11 rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors"
-            >
-              <Search className="w-4 h-4" strokeWidth={1.5} /> Search
-            </button>
-          </form>
-        </div>
-      </section>
-
-      {/* Photographed Destinations */}
-      <section className="py-16 max-w-7xl mx-auto px-6 w-full space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-900">Popular destinations</h2>
-            <p className="mt-1.5 text-sm text-slate-600 tabular-nums">
-              {domesticCount} domestic India destinations and {internationalCount} international destinations
-            </p>
-          </div>
-          <Link href="/destinations" className="text-sm font-medium text-[var(--brand-primary)] hover:underline">
-            View all {domesticCount + internationalCount} destinations →
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {featuredDestinations.map((dest) => (
-            <div
-              key={dest.slug}
-              className="rounded-xl bg-white border border-slate-900/10 hover:border-[var(--brand-primary)]/40 transition-colors overflow-hidden flex flex-col justify-between shadow-sm"
+          {/* Mobile & Tablet Compact Trip Finder Card (sits cleanly below photo so hero stays un-zoomed) */}
+          <div className="lg:hidden relative z-10 px-4 sm:px-6 -mt-6 pb-6 bg-[var(--bg-canvas)]">
+            <form
+              action="/search"
+              method="GET"
+              aria-label="Search holidays mobile"
+              className="rounded-2xl bg-white text-[var(--text-primary)] p-4 shadow-lg border border-[var(--border-default)] grid grid-cols-2 gap-3 items-end"
             >
               <div>
-                {dest.image && (
-                  <div className="aspect-video w-full overflow-hidden bg-slate-100">
-                    <img
-                      src={dest.image}
-                      alt={`${dest.name} travel destination`}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                )}
-                <div className="p-5">
-                  <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
-                    <span className="inline-flex items-center gap-1.5 text-slate-700 font-medium">
-                      <MapPin className="w-3.5 h-3.5" strokeWidth={1.5} /> {dest.country}
-                    </span>
-                    <span className="font-mono text-[11px]">{dest.scope === 'DOMESTIC' ? 'Domestic' : 'International'}</span>
-                  </div>
-                  <h3 className="text-lg font-semibold text-slate-900">{dest.name}</h3>
-                  <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{dest.shortIntro}</p>
-                </div>
+                <label htmlFor="m-search-dest" className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
+                  Destination
+                </label>
+                <input
+                  id="m-search-dest"
+                  name="q"
+                  placeholder="Goa, Kerala"
+                  className="w-full h-10 rounded-xl border border-[var(--border-default)] bg-[var(--bg-canvas)]/40 px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+                />
               </div>
-              <div className="px-5 py-3.5 border-t border-slate-900/8 flex justify-between items-center text-xs font-medium">
-                <Link href={`/destinations/${dest.slug}`} className="text-[var(--brand-primary)] hover:underline">
-                  Explore →
-                </Link>
-                <Link href={`/enquire?destination=${encodeURIComponent(dest.name)}`} className="text-slate-600 hover:text-slate-900 transition-colors">
-                  Request quote
-                </Link>
+              <div>
+                <label htmlFor="m-search-from" className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
+                  From city
+                </label>
+                <input
+                  id="m-search-from"
+                  name="from"
+                  placeholder="Mumbai"
+                  className="w-full h-10 rounded-xl border border-[var(--border-default)] bg-[var(--bg-canvas)]/40 px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+                />
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
+              <div>
+                <label htmlFor="m-search-date" className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
+                  Start date
+                </label>
+                <input
+                  id="m-search-date"
+                  name="date"
+                  type="date"
+                  className="w-full h-10 rounded-xl border border-[var(--border-default)] bg-[var(--bg-canvas)]/40 px-2.5 text-xs tabular-nums text-[var(--text-primary)]"
+                />
+              </div>
+              <div>
+                <label htmlFor="m-search-cat" className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
+                  Category
+                </label>
+                <select
+                  id="m-search-cat"
+                  name="category"
+                  className="w-full h-10 rounded-xl border border-[var(--border-default)] bg-[var(--bg-canvas)]/40 px-2.5 text-xs text-[var(--text-primary)]"
+                >
+                  <option value="">All holidays</option>
+                  <option value="Family">Family</option>
+                  <option value="Honeymoon">Honeymoon</option>
+                  <option value="Villa">Villas</option>
+                  <option value="Cruise">Cruises</option>
+                  <option value="Adventure">Adventure</option>
+                </select>
+              </div>
+              <button
+                type="submit"
+                className="btn-shimmer col-span-2 min-h-[44px] h-11 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Search className="w-4 h-4" strokeWidth={1.5} />
+                <span>Search holidays</span>
+              </button>
+            </form>
+          </div>
+        </section>
 
-      {/* Featured Holidays (Initial Verification Catalogue) */}
-      <section className="relative overflow-hidden py-16 border-y border-[var(--border-default)]">
-        <img
-          src="/images/dest-rajasthan.jpg"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover opacity-20"
-        />
-        <div className="absolute inset-0 bg-[#EAE4D8]/85" />
-        <div className="relative max-w-7xl mx-auto px-6 w-full">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        {/* Infinite Luxury Destination Ribbon */}
+        <DestinationMarquee />
+
+        {/* Interactive Popular Destinations Explorer */}
+        <ScrollReveal variant="up">
+          <DestinationExplorer />
+        </ScrollReveal>
+
+        {/* Dark Coastal Signature Showcase (Villas, Cruises, Circuits) */}
+        <ScrollReveal variant="scale" delayMs={60}>
+          <SignatureEscapes />
+        </ScrollReveal>
+
+        {/* Visual Photographic Travel Themes */}
+        <section className="py-8 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 w-full">
+          <div className="flex items-end justify-between gap-3 mb-4 sm:mb-8">
             <div>
-              <h2 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)]">Featured packages</h2>
-              <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-                Initial catalogue entries held in draft state while dates and pricing are confirmed with the owner
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                Explore by travel style
+              </h2>
+              <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
+                Pick a holiday style or plan custom
               </p>
             </div>
-            <Link href="/packages" className="text-sm font-medium text-[var(--brand-primary)] hover:underline">
-              View all packages →
+            <Link href="/custom-trip" className="shrink-0 inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[var(--brand-primary)] hover:underline pb-0.5">
+              <span className="hidden sm:inline">Open custom planner</span>
+              <span className="sm:hidden">Custom</span>
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.5} />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {INITIAL_PACKAGES.map((pkg) => {
-              const pkgDest = DESTINATIONS.find((d) => d.slug === pkg.destinationSlug);
-              return (
-                <div key={pkg.slug} className="rounded-xl border border-[var(--border-default)] bg-white overflow-hidden flex flex-col justify-between shadow-sm">
-                  <div>
-                    {pkgDest?.image && (
-                      <div className="aspect-video w-full overflow-hidden bg-[var(--bg-subtle)]">
-                        <img src={pkgDest.image} alt={pkg.name} className="w-full h-full object-cover" />
-                      </div>
-                    )}
-                    <div className="p-5">
-                      <span className="font-mono text-[11px] text-[var(--brand-accent)]">
-                        Draft · Custom quote
-                      </span>
-                      <h3 className="mt-2 text-lg font-semibold text-[var(--text-primary)]">{pkg.name}</h3>
-                      <p className="mt-1 text-xs text-[var(--brand-primary)] font-medium">{pkg.destinationName}</p>
-                      <p className="mt-2 text-xs text-[var(--text-secondary)] leading-relaxed">{pkg.shortDescription}</p>
+          <div className="flex sm:grid overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory scroll-px-4 gap-3.5 sm:gap-5 pb-1 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid-cols-2 lg:grid-cols-3">
+            {TRAVEL_THEMES.map((theme, idx) => (
+              <ScrollReveal
+                key={theme.label}
+                variant="scale"
+                delayMs={idx * 70}
+                className="w-[78vw] max-w-[300px] sm:w-auto sm:max-w-none shrink-0 snap-start flex"
+              >
+                <Link
+                  href={theme.href}
+                  className="group relative block w-full rounded-2xl overflow-hidden aspect-[4/3] border border-[var(--border-default)] hover:border-[var(--brand-primary)]/50 transition-all duration-500 ease-out hover:-translate-y-1"
+                >
+                  <img
+                    src={theme.image}
+                    alt={theme.label}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end justify-between p-4 sm:p-5">
+                    <div>
+                      <h3 className="text-base sm:text-lg font-semibold text-white">{theme.label}</h3>
+                      <p className="text-xs text-stone-200 mt-0.5">{theme.subtitle}</p>
                     </div>
+                    <span className="w-9 h-9 rounded-full bg-white/15 group-hover:bg-[var(--brand-accent)] text-white flex items-center justify-center transition-colors shrink-0">
+                      <ArrowRight className="w-4 h-4" />
+                    </span>
                   </div>
-                  <div className="px-5 py-3.5 border-t border-[var(--border-default)] flex items-center justify-between text-xs font-medium">
-                    <Link href={`/packages/${pkg.slug}`} className="text-[var(--brand-primary)] hover:underline">
-                      View details →
-                    </Link>
-                    <Link
-                      href={`/enquire?destination=${encodeURIComponent(pkg.destinationName)}`}
-                      className="px-3 py-1.5 rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white transition-colors"
+                </Link>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
+
+        {/* Featured Packages */}
+        <section className="py-8 sm:py-16 bg-[var(--bg-subtle)] border-y border-[var(--border-default)]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+            <div className="flex items-end justify-between gap-3 mb-4 sm:mb-8">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                  Featured packages
+                </h2>
+                <p className="hidden sm:block mt-1.5 text-sm text-[var(--text-secondary)]">
+                  Curated holiday ideas: request a custom quotation for your dates, hotel preference, and group size.
+                </p>
+              </div>
+              <Link href="/packages" className="shrink-0 inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[var(--brand-primary)] hover:underline pb-0.5">
+                <span className="hidden sm:inline">View all packages</span>
+                <span className="sm:hidden">View all</span>
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.5} />
+              </Link>
+            </div>
+
+            <div className="flex md:grid overflow-x-auto md:overflow-visible no-scrollbar snap-x snap-mandatory scroll-px-4 gap-3.5 md:gap-6 pb-1 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 md:grid-cols-2 lg:grid-cols-4">
+              {INITIAL_PACKAGES.map((pkg, idx) => {
+                const pkgDest = DESTINATIONS.find((d) => d.slug === pkg.destinationSlug);
+                return (
+                  <ScrollReveal
+                    key={pkg.slug}
+                    variant="scale"
+                    delayMs={idx * 80}
+                    className="w-[80vw] max-w-[320px] md:w-auto md:max-w-none shrink-0 snap-start flex"
+                  >
+                    <div
+                      className="w-full rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] overflow-hidden flex flex-col justify-between hover:border-[var(--brand-primary)]/45 transition-all duration-500 ease-out hover:-translate-y-1"
                     >
-                      Enquire
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
+                      <div>
+                        {pkgDest?.image && (
+                          <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--bg-subtle)]">
+                            <img
+                              src={pkgDest.image}
+                              alt={pkg.name}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                        )}
+                        <div className="p-4 sm:p-5">
+                          <span className="text-xs font-medium text-[var(--brand-accent)]">
+                            Quote on request
+                          </span>
+                          <h3 className="mt-1 text-base sm:text-lg font-semibold text-[var(--text-primary)]">{pkg.name}</h3>
+                          <p className="mt-0.5 text-xs text-[var(--brand-primary)] font-medium">{pkg.destinationName}</p>
+                          <ul className="mt-2.5 space-y-1 text-xs text-[var(--text-secondary)]">
+                            {pkg.highlights.map((h, hIdx) => (
+                              <li key={h} className={`${hIdx > 1 ? 'hidden sm:flex' : 'flex'} items-center gap-1.5`}>
+                                <Check className="w-3.5 h-3.5 text-[var(--brand-primary)] shrink-0" strokeWidth={2} />
+                                <span>{h}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                      <div className="px-5 py-3.5 border-t border-[var(--border-default)] flex items-center justify-between text-xs font-medium">
+                        <Link href={`/packages/${pkg.slug}`} className="min-h-[44px] inline-flex items-center gap-1 text-[var(--brand-primary)] hover:underline">
+                          <span>View details</span>
+                          <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+                        </Link>
+                        <Link
+                          href={`/enquire?destination=${encodeURIComponent(pkg.destinationName)}`}
+                          className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white transition-colors"
+                        >
+                          Enquire
+                        </Link>
+                      </div>
+                    </div>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Villas & Cruises Photographed Split Showcase */}
-      <section className="py-16 max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="rounded-2xl bg-white border border-slate-900/10 overflow-hidden flex flex-col justify-between">
-          <div className="aspect-video w-full overflow-hidden bg-slate-100">
+        {/* Interactive 4-Step Booking Journey */}
+        <ScrollReveal variant="scale">
+          <HolidayJourneyStepper />
+        </ScrollReveal>
+
+        {/* Synced Facebook Updates */}
+        <SocialUpdatesFeed />
+
+        {/* Why Choose Us */}
+        <section className="py-7 sm:py-12 bg-[var(--bg-subtle)] border-y border-[var(--border-default)]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8">
+            <div className="flex items-start gap-3">
+              <Compass className="w-5 h-5 text-[var(--brand-primary)] shrink-0 mt-0.5" strokeWidth={1.5} />
+              <div>
+                <h3 className="font-semibold text-sm text-[var(--text-primary)]">Personalized trip planning</h3>
+                <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Tailored domestic, international, and group itineraries built around your dates and budget.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <ShieldCheck className="w-5 h-5 text-[var(--brand-primary)] shrink-0 mt-0.5" strokeWidth={1.5} />
+              <div>
+                <h3 className="font-semibold text-sm text-[var(--text-primary)]">Transparent quotations and payments</h3>
+                <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Itemized quotes with clear inclusions, exclusions, and server-verified payment tracking.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Home className="w-5 h-5 text-[var(--brand-accent)] shrink-0 mt-0.5" strokeWidth={1.5} />
+              <div>
+                <h3 className="font-semibold text-sm text-[var(--text-primary)]">Dedicated villa and group desk</h3>
+                <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Specialized assistance for private villas, farmhouses, and family celebrations across India.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Interactive FAQ Accordion */}
+        <ScrollReveal>
+          <FaqAccordion />
+        </ScrollReveal>
+
+        {/* Custom Travel Enquiry Section */}
+        <ScrollReveal>
+          <section className="relative overflow-hidden py-12 sm:py-16">
             <img
-              src="/images/villa-panchgani.jpg"
-              alt="Private hillside villa in Panchgani overlooking misty hills"
-              className="w-full h-full object-cover"
+              src="/images/dest-kashmir.jpg"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover"
             />
-          </div>
-          <div className="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <h2 className="text-2xl font-semibold text-slate-900">Private luxury villas &amp; farmhouses</h2>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Private holiday homes, bungalows, and celebration properties across India — including Panchgani Luxury 3 BHK Villa and group stays for family get-togethers.
-              </p>
+            <div className="absolute inset-0 bg-[var(--bg-ink-scrim)]" />
+            <div className="relative max-w-5xl mx-auto px-4 sm:px-6 w-full">
+              <EnquiryForm />
             </div>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/villas"
-                className="px-4 py-2.5 rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition-colors"
-              >
-                Explore villas
-              </Link>
-              <Link
-                href="/farmhouses"
-                className="px-4 py-2.5 rounded-lg border border-slate-900/15 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
-              >
-                Group &amp; celebration stays
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-2xl bg-white border border-slate-900/10 overflow-hidden flex flex-col justify-between">
-          <div className="aspect-video w-full overflow-hidden bg-slate-100">
-            <img
-              src="/images/cruise-cordelia.jpg"
-              alt="Modern ocean cruise ship sailing at sunset"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div className="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <h2 className="text-2xl font-semibold text-slate-900">Cordelia Cruises &amp; sea holidays</h2>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Plan your cruise getaway with cabin guidance, departure schedule checks, and pre/post-cruise transfers handled by our cruise desk.
-              </p>
-            </div>
-            <div className="mt-6">
-              <Link
-                href="/cruises/cordelia"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white text-sm font-medium transition-colors"
-              >
-                Request cruise availability <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Travel Inspiration & Themes */}
-      <section className="py-14 max-w-7xl mx-auto px-6 w-full">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">Travel by occasion</h2>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
-              Choose a holiday style or enter your own manual requirements below
-            </p>
-          </div>
-          <Link href="/custom-trip" className="text-sm font-medium text-[var(--brand-primary)] hover:underline">
-            Open custom planner →
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-          {[
-            { label: 'Family holidays', href: '/enquire?category=Family' },
-            { label: 'Honeymoon escapes', href: '/enquire?category=Honeymoon' },
-            { label: 'Weekend villas', href: '/villas' },
-            { label: 'Adventure & Ladakh', href: '/destinations/ladakh' },
-            { label: 'Group celebrations', href: '/farmhouses' },
-            { label: 'Cordelia Cruises', href: '/cruises/cordelia' },
-          ].map((theme) => (
-            <Link
-              key={theme.label}
-              href={theme.href}
-              className="rounded-xl bg-white border border-[var(--border-default)] hover:border-[var(--brand-primary)] p-4 text-sm font-medium text-[var(--text-primary)] transition-colors flex items-center justify-between"
-            >
-              <span>{theme.label}</span>
-              <ArrowRight className="w-4 h-4 text-[var(--brand-primary)] shrink-0" strokeWidth={1.5} />
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Why Choose Us */}
-      <section className="py-12 bg-[var(--bg-subtle)] border-y border-[var(--border-default)]">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-3 gap-8">
-          <div className="flex items-start gap-3">
-            <Compass className="w-5 h-5 text-[var(--brand-primary)] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <div>
-              <h3 className="font-semibold text-sm text-[var(--text-primary)]">Personalized trip planning</h3>
-              <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">
-                Tailored domestic, international, and group itineraries built around your dates and budget.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <ShieldCheck className="w-5 h-5 text-[var(--brand-primary)] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <div>
-              <h3 className="font-semibold text-sm text-[var(--text-primary)]">Transparent quotations &amp; payments</h3>
-              <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">
-                Itemized quotes with clear inclusions, exclusions, and server-verified payment tracking.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <Home className="w-5 h-5 text-[var(--brand-accent)] shrink-0 mt-0.5" strokeWidth={1.5} />
-            <div>
-              <h3 className="font-semibold text-sm text-[var(--text-primary)]">Dedicated villa &amp; group desk</h3>
-              <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">
-                Specialized assistance for private villas, farmhouses, and family celebrations across India.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Synced Facebook Updates */}
-      <SocialUpdatesFeed />
-
-      {/* Custom Travel Enquiry Section */}
-      <section className="relative overflow-hidden py-16">
-        <img
-          src="/images/dest-kashmir.jpg"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-[#142226]/75 backdrop-blur-[1px]" />
-        <div className="relative max-w-5xl mx-auto px-6 w-full">
-          <EnquiryForm />
-        </div>
-      </section>
-
+          </section>
+        </ScrollReveal>
+      </main>
       <Footer />
     </div>
   );

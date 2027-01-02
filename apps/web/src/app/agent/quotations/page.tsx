@@ -40,17 +40,15 @@ export default function AgentQuotationsPage() {
   const [msg, setMsg] = useState('');
 
   function loadAll() {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-    fetch(`${apiBase}/crm/leads`, { headers: { Authorization: `Bearer ${token}` } })
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+    fetch(`${apiBase}/crm/leads`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : []))
       .then((rows) => {
         setLeads(rows);
         if (rows.length && !leadId) setLeadId(rows[0].id);
       })
       .catch(() => {});
-    fetch(`${apiBase}/crm/quotations`, { headers: { Authorization: `Bearer ${token}` } })
+    fetch(`${apiBase}/crm/quotations`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : []))
       .then(setQuotes)
       .catch(() => {});
@@ -72,12 +70,10 @@ export default function AgentQuotationsPage() {
 
   async function createQuote(e: React.FormEvent) {
     e.preventDefault();
-    const token = localStorage.getItem('hhh_token');
-    if (!token || !leadId) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     const res = await fetch(`${apiBase}/crm/quotations`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      credentials: 'include', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         leadId,
         validUntil,
@@ -99,12 +95,10 @@ export default function AgentQuotationsPage() {
   }
 
   async function sendQuote(id: string) {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     const res = await fetch(`${apiBase}/crm/quotations/${id}/send`, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${token}` },
+      credentials: 'include',
     });
     if (res.ok) {
       setMsg('Quotation marked as SENT.');

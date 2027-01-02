@@ -21,11 +21,9 @@ export default function MyTripsDashboardPage() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    const token = localStorage.getItem('hhh_token');
-    if (!token) return;
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     fetch(`${apiBase}/customer/dashboard`, {
-      headers: { Authorization: `Bearer ${token}` },
+      credentials: 'include',
     })
       .then(async (res) => {
         const json = await res.json();
@@ -39,7 +37,7 @@ export default function MyTripsDashboardPage() {
     <CustomerShell title="Customer dashboard">
       {error && (
         <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          {error} (Ensure the API server and PostgreSQL database are running.)
+          {error}
         </div>
       )}
 
