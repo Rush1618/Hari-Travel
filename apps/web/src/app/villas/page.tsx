@@ -3,6 +3,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { AccommodationType } from '@hhh/shared';
+import { withBasePath } from '@/lib/assets';
 import { BedDouble, Home, MapPin, Users } from 'lucide-react';
 
 export const metadata = {
@@ -30,7 +31,7 @@ export default function VillasPage() {
             <div className="h-full rounded-xl bg-white border border-slate-900/10 overflow-hidden flex flex-col">
               <div className="aspect-video w-full overflow-hidden bg-slate-100">
                 <img
-                  src="/images/villa-panchgani.jpg"
+                  src={withBasePath('/images/villa-panchgani.jpg')}
                   alt="Panchgani Luxury 3 BHK Villa overlooking Sahyadri hills"
                   className="w-full h-full object-cover"
                 />

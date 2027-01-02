@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { withBasePath } from '@/lib/assets';
 import { AlertCircle, ArrowRight, Compass, Home, ShieldCheck, Ship } from 'lucide-react';
 
 export const metadata = {
@@ -12,7 +13,7 @@ export default function AboutPage() {
     <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)]">
       <Navbar />
       <section className="relative overflow-hidden bg-[var(--bg-ink)] text-white py-16">
-        <img src="/images/dest-sikkim.jpg" alt="Sikkim Himalayan sunrise" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+        <img src={withBasePath('/images/dest-sikkim.jpg')} alt="Sikkim Himalayan sunrise" className="absolute inset-0 w-full h-full object-cover opacity-30" />
         <div className="relative max-w-5xl mx-auto px-6">
           <p className="text-xs font-mono text-amber-300">Who We Are</p>
           <h1 className="mt-2 text-3xl sm:text-5xl font-semibold tracking-tight">About Hari Holiday Home</h1>

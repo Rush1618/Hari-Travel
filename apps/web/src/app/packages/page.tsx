@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { DESTINATIONS, INITIAL_PACKAGES } from '@/lib/catalog';
+import { withBasePath } from '@/lib/assets';
 import { ArrowRight, Check, Scale } from 'lucide-react';
 
 export const metadata = {
@@ -16,7 +17,7 @@ export default function PackagesPage() {
 
       <section className="relative overflow-hidden bg-[var(--bg-ink)] text-white py-14 sm:py-20">
         <img
-          src="/images/dest-rajasthan.jpg"
+          src={withBasePath('/images/dest-rajasthan.jpg')}
           alt="Rajasthan heritage palace"
           className="absolute inset-0 w-full h-full object-cover opacity-35"
         />

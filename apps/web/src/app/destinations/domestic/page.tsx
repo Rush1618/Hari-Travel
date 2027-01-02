@@ -1,6 +1,7 @@
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { DestinationDirectory } from '@/components/DestinationDirectory';
+import { withBasePath } from '@/lib/assets';
 
 export const metadata = {
   title: 'Domestic Holidays in India — Hari Holiday Home',
@@ -12,7 +13,7 @@ export default function DomesticDestinationsPage() {
     <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)]">
       <Navbar />
       <section className="relative overflow-hidden bg-[var(--bg-ink)] text-white py-14">
-        <img src="/images/dest-kashmir.jpg" alt="Kashmir Dal Lake" className="absolute inset-0 w-full h-full object-cover opacity-35" />
+        <img src={withBasePath('/images/dest-kashmir.jpg')} alt="Kashmir Dal Lake" className="absolute inset-0 w-full h-full object-cover opacity-35" />
         <div className="relative max-w-7xl mx-auto px-6">
           <p className="text-xs font-mono text-amber-300">India Holidays</p>
           <h1 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight">Domestic holidays</h1>

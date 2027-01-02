@@ -2,6 +2,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { AccommodationType } from '@hhh/shared';
+import { withBasePath } from '@/lib/assets';
 import { AlertCircle, Ship } from 'lucide-react';
 
 export const metadata = {
@@ -19,7 +20,7 @@ export default function CordeliaCruisePage() {
             <div className="h-full rounded-2xl bg-white border border-slate-900/10 overflow-hidden flex flex-col">
               <div className="aspect-video w-full overflow-hidden bg-slate-100">
                 <img
-                  src="/images/cruise-cordelia.jpg"
+                  src={withBasePath('/images/cruise-cordelia.jpg')}
                   alt="Modern ocean cruise ship sailing at sunset"
                   className="w-full h-full object-cover"
                 />

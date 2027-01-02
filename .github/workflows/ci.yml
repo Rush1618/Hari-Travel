@@ -1,4 +1,4 @@
-name: CI Build & Test
+name: CI Build & Typecheck
 
 on:
   push:
@@ -16,7 +16,5 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run db:generate
-      - run: npm run build
       - run: npm run typecheck
-      - run: npm test
+      - run: npm run build

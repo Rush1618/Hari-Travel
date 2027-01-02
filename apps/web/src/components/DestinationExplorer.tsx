@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { DESTINATIONS, DestinationItem } from '@/lib/catalog';
 import { useTripShortlist } from './TripShortlistContext';
 import { ArrowRight, Bookmark, BookmarkCheck, Calendar, Eye, MapPin, X } from 'lucide-react';
@@ -84,12 +85,13 @@ export function DestinationExplorer() {
                 <div className="relative w-full overflow-hidden bg-[var(--bg-subtle)] aspect-[4/3]">
                   {dest.image ? (
                     <>
-                      <img
+                      <Image
                         src={dest.image}
                         alt={`${dest.name} travel destination`}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                        fill
+                        sizes="(max-width: 1023px) 50vw, 25vw"
+                        quality={75}
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                       />
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
                         <p className="text-[11px] font-medium text-amber-200">Best season: {dest.bestSeason}</p>
@@ -180,7 +182,14 @@ export function DestinationExplorer() {
           >
             {previewDest.image && (
               <div className="aspect-video w-full overflow-hidden bg-[var(--bg-subtle)] relative">
-                <img src={previewDest.image} alt={previewDest.name} className="w-full h-full object-cover" />
+                <Image
+                  src={previewDest.image}
+                  alt={previewDest.name}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 576px"
+                  quality={78}
+                  className="object-cover"
+                />
                 <button
                   type="button"
                   onClick={() => setPreviewDest(null)}

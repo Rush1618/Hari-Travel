@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { EnquiryForm } from '@/components/EnquiryForm';
+import { withBasePath } from '@/lib/assets';
 import { AlertCircle, Clock, MessageSquare, ShieldCheck } from 'lucide-react';
 
 export const metadata = {
@@ -13,7 +14,7 @@ export default function ContactPage() {
     <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)]">
       <Navbar />
       <section className="relative overflow-hidden bg-[var(--bg-ink)] text-white py-14">
-        <img src="/images/dest-goa.jpg" alt="Goa coast" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+        <img src={withBasePath('/images/dest-goa.jpg')} alt="Goa coast" className="absolute inset-0 w-full h-full object-cover opacity-30" />
         <div className="relative max-w-7xl mx-auto px-6">
           <p className="text-xs font-mono text-amber-300">Get In Touch</p>
           <h1 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight">Contact our travel desk</h1>

@@ -2,6 +2,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { HolidayJourneyStepper } from '@/components/HolidayJourneyStepper';
+import { withBasePath } from '@/lib/assets';
 
 export const metadata = {
   title: 'Customized Trip Planning — Hari Holiday Home',
@@ -13,7 +14,7 @@ export default function CustomTripPage() {
     <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)]">
       <Navbar />
       <section className="relative overflow-hidden bg-[var(--bg-ink)] text-white py-14">
-        <img src="/images/dest-ladakh.jpg" alt="Ladakh mountain circuit" className="absolute inset-0 w-full h-full object-cover opacity-35" />
+        <img src={withBasePath('/images/dest-ladakh.jpg')} alt="Ladakh mountain circuit" className="absolute inset-0 w-full h-full object-cover opacity-35" />
         <div className="relative max-w-5xl mx-auto px-6">
           <p className="text-xs font-mono text-amber-300">Tailored Itineraries</p>
           <h1 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight">Customized trip planner</h1>

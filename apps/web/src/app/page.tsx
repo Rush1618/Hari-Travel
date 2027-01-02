@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { EnquiryForm } from '@/components/EnquiryForm';
@@ -11,6 +12,7 @@ import { HeroBackgroundCarousel } from '@/components/HeroBackgroundCarousel';
 import { ScrollReveal } from '@/components/ScrollReveal';
 import { DestinationMarquee } from '@/components/DestinationMarquee';
 import { DESTINATIONS, INITIAL_PACKAGES } from '@/lib/catalog';
+import { withBasePath } from '@/lib/assets';
 import { ArrowRight, Check, Compass, Home, Search, ShieldCheck } from 'lucide-react';
 
 const TRAVEL_THEMES = [
@@ -18,37 +20,37 @@ const TRAVEL_THEMES = [
     label: 'Family holidays',
     subtitle: 'All-age pacing and comfort',
     href: '/enquire?category=Family',
-    image: '/images/dest-kerala.jpg',
+    image: withBasePath('/images/dest-kerala.jpg'),
   },
   {
     label: 'Honeymoon escapes',
     subtitle: 'Secluded resorts and lagoons',
     href: '/enquire?category=Honeymoon',
-    image: '/images/dest-maldives.jpg',
+    image: withBasePath('/images/dest-maldives.jpg'),
   },
   {
     label: 'Weekend villas',
     subtitle: 'Private 3 BHK+ stays',
     href: '/villas',
-    image: '/images/villa-panchgani.jpg',
+    image: withBasePath('/images/villa-panchgani.jpg'),
   },
   {
     label: 'Mountain expeditions',
     subtitle: 'Ladakh, Kashmir and Sikkim',
     href: '/destinations/ladakh',
-    image: '/images/dest-himachal.jpg',
+    image: withBasePath('/images/dest-himachal.jpg'),
   },
   {
     label: 'Island and beach',
     subtitle: 'Goa and Andaman coves',
     href: '/destinations/andaman-and-nicobar',
-    image: '/images/dest-andaman.jpg',
+    image: withBasePath('/images/dest-andaman.jpg'),
   },
   {
     label: 'Sea and cruise holidays',
     subtitle: 'Cordelia Cruises desk',
     href: '/cruises/cordelia',
-    image: '/images/cruise-cordelia.jpg',
+    image: withBasePath('/images/cruise-cordelia.jpg'),
   },
 ];
 
@@ -90,7 +92,7 @@ export default function HomePage() {
 
               {/* Desktop Frosted Trip Finder Bar (inside hero) */}
               <form
-                action="/search"
+                action={withBasePath('/search/')}
                 method="GET"
                 aria-label="Search holidays"
                 className="hidden lg:grid rounded-2xl bg-white/92 backdrop-blur-xl text-[var(--text-primary)] p-[clamp(1rem,2dvh,1.5rem)] shadow-2xl border border-white/40 grid-cols-5 gap-4 items-end animate-rise-4"
@@ -159,7 +161,7 @@ export default function HomePage() {
           {/* Mobile & Tablet Compact Trip Finder Card (sits cleanly below photo so hero stays un-zoomed) */}
           <div className="lg:hidden relative z-10 px-4 sm:px-6 -mt-6 pb-6 bg-[var(--bg-canvas)]">
             <form
-              action="/search"
+              action={withBasePath('/search/')}
               method="GET"
               aria-label="Search holidays mobile"
               className="rounded-2xl bg-white text-[var(--text-primary)] p-4 shadow-lg border border-[var(--border-default)] grid grid-cols-2 gap-3 items-end"
@@ -268,12 +270,13 @@ export default function HomePage() {
                   href={theme.href}
                   className="group relative block w-full rounded-2xl overflow-hidden aspect-[4/3] border border-[var(--border-default)] hover:border-[var(--brand-primary)]/50 transition-all duration-500 ease-out hover:-translate-y-1"
                 >
-                  <img
+                  <Image
                     src={theme.image}
                     alt={theme.label}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    fill
+                    sizes="(max-width: 639px) 78vw, (max-width: 1023px) 50vw, 33vw"
+                    quality={76}
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end justify-between p-4 sm:p-5">
                     <div>
@@ -324,13 +327,14 @@ export default function HomePage() {
                     >
                       <div>
                         {pkgDest?.image && (
-                          <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--bg-subtle)]">
-                            <img
+                          <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--bg-subtle)]">
+                            <Image
                               src={pkgDest.image}
                               alt={pkg.name}
-                              loading="lazy"
-                              decoding="async"
-                              className="w-full h-full object-cover"
+                              fill
+                              sizes="(max-width: 767px) 80vw, (max-width: 1023px) 50vw, 25vw"
+                              quality={75}
+                              className="object-cover"
                             />
                           </div>
                         )}
@@ -419,13 +423,14 @@ export default function HomePage() {
         {/* Custom Travel Enquiry Section */}
         <ScrollReveal>
           <section className="relative overflow-hidden py-12 sm:py-16">
-            <img
-              src="/images/dest-kashmir.jpg"
+            <Image
+              src={withBasePath('/images/dest-kashmir.jpg')}
               alt=""
+              fill
+              sizes="100vw"
+              quality={70}
               aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 w-full h-full object-cover"
+              className="object-cover"
             />
             <div className="absolute inset-0 bg-[var(--bg-ink-scrim)]" />
             <div className="relative max-w-5xl mx-auto px-4 sm:px-6 w-full">

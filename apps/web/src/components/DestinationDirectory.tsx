@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { DESTINATIONS } from '@/lib/catalog';
 import { MapPin, ArrowRight } from 'lucide-react';
 
@@ -71,8 +72,15 @@ export function DestinationDirectory({ initialScope = 'ALL' }: { initialScope?: 
           <div key={dest.slug} className="group rounded-2xl bg-white border border-[var(--border-default)] hover:border-[var(--brand-primary)]/45 overflow-hidden flex flex-col justify-between transition-colors">
             <div>
               {dest.image ? (
-                <div className="aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-[var(--bg-subtle)]">
-                  <img src={dest.image} alt={`${dest.name} travel destination`} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
+                <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-[var(--bg-subtle)]">
+                  <Image
+                    src={dest.image}
+                    alt={`${dest.name} travel destination`}
+                    fill
+                    sizes="(max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
+                    quality={75}
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
                 </div>
               ) : (
                 <div className="aspect-[4/3] sm:aspect-[16/10] w-full bg-[var(--bg-subtle)] border-b border-[var(--border-default)]" aria-hidden="true" />

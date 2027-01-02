@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { withBasePath } from '@/lib/assets';
 import { ArrowRight, Check, Home, Mountain, Ship } from 'lucide-react';
 
 const PILLARS = [
@@ -13,7 +15,7 @@ const PILLARS = [
     title: 'Private homes across India for family get-togethers & celebrations',
     description:
       'Step away from crowded hotel lobbies. We arrange private 3 BHK+ villas, bungalows, and farmhouses—including Panchgani Luxury 3 BHK Villa—with host-verified rules for birthdays, anniversaries, and weekend group retreats.',
-    image: '/images/villa-panchgani.jpg',
+    image: withBasePath('/images/villa-panchgani.jpg'),
     alt: 'Private hillside luxury villa in Panchgani overlooking Sahyadri hills',
     points: [
       'Exclusive-use properties for families and small groups',
@@ -33,7 +35,7 @@ const PILLARS = [
     title: 'Sail the Indian coast with end-to-end cruise planning',
     description:
       'From selecting the right cabin category to coordinating pre- and post-cruise hotel stays and port transfers, our cruise desk checks current sailing schedules directly with authorized operators.',
-    image: '/images/cruise-cordelia.jpg',
+    image: withBasePath('/images/cruise-cordelia.jpg'),
     alt: 'Modern ocean cruise ship sailing at sunset',
     points: [
       'Interior, Ocean View, Mini Suite & Suite cabin guidance',
@@ -53,7 +55,7 @@ const PILLARS = [
     title: 'Tailored circuits from Ladakh passes to Andaman & Maldives lagoons',
     description:
       'Whether you want a slow-paced Kerala backwater tour, a high-altitude Ladakh expedition, or an international escape to Dubai, Maldives, or Singapore, every itinerary is built around your exact dates.',
-    image: '/images/dest-ladakh.jpg',
+    image: withBasePath('/images/dest-ladakh.jpg'),
     alt: 'Pangong Lake in Ladakh surrounded by Himalayan peaks',
     points: [
       '9 domestic India regions & 7 international destinations',
@@ -106,13 +108,14 @@ export function SignatureEscapes() {
         </div>
 
         <div key={active.id} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-panel-in">
-          <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-white/15 aspect-[4/3] lg:aspect-[16/10] bg-[#142226]">
-            <img
+          <div className="relative lg:col-span-7 rounded-2xl overflow-hidden border border-white/15 aspect-[4/3] lg:aspect-[16/10] bg-[#142226]">
+            <Image
               src={active.image}
               alt={active.alt}
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover"
+              fill
+              sizes="(max-width: 1023px) 100vw, 58vw"
+              quality={78}
+              className="object-cover"
             />
           </div>
 

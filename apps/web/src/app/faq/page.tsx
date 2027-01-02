@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { FaqAccordion } from '@/components/FaqAccordion';
+import { withBasePath } from '@/lib/assets';
 import { ArrowRight } from 'lucide-react';
 
 export const metadata = {
@@ -13,7 +14,7 @@ export default function FaqPage() {
     <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)]">
       <Navbar />
       <section className="relative overflow-hidden bg-[var(--bg-ink)] text-white py-14">
-        <img src="/images/dest-himachal.jpg" alt="Himachal mountain valley" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+        <img src={withBasePath('/images/dest-himachal.jpg')} alt="Himachal mountain valley" className="absolute inset-0 w-full h-full object-cover opacity-30" />
         <div className="relative max-w-4xl mx-auto px-6">
           <p className="text-xs font-mono text-amber-300">Help &amp; Policies</p>
           <h1 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight">Frequently asked questions</h1>

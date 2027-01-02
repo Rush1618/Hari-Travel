@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { withBasePath } from '@/lib/assets';
 import { ArrowRight, Check, Ship } from 'lucide-react';
 
 export const metadata = {
@@ -12,7 +13,7 @@ export default function CruisesPage() {
     <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)]">
       <Navbar />
       <section className="relative overflow-hidden bg-[var(--bg-ink)] text-white py-14">
-        <img src="/images/cruise-cordelia.jpg" alt="Ocean cruise ship at sunset" className="absolute inset-0 w-full h-full object-cover opacity-35" />
+        <img src={withBasePath('/images/cruise-cordelia.jpg')} alt="Ocean cruise ship at sunset" className="absolute inset-0 w-full h-full object-cover opacity-35" />
         <div className="relative max-w-7xl mx-auto px-6">
           <p className="text-xs font-mono text-amber-300">Sea Holidays</p>
           <h1 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight">Cruise holidays</h1>
@@ -25,7 +26,7 @@ export default function CruisesPage() {
       <main id="main-content" className="flex-1 max-w-7xl mx-auto px-6 py-12 w-full">
         <div className="rounded-2xl bg-white border border-[var(--border-default)] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-6 aspect-[16/10] lg:aspect-auto bg-[var(--bg-subtle)]">
-            <img src="/images/cruise-cordelia.jpg" alt="Cordelia Cruises" className="w-full h-full object-cover" />
+            <img src={withBasePath('/images/cruise-cordelia.jpg')} alt="Cordelia Cruises" className="w-full h-full object-cover" />
           </div>
           <div className="lg:col-span-6 p-8 flex flex-col justify-between space-y-6">
             <div>

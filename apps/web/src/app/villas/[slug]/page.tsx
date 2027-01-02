@@ -3,7 +3,12 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { AccommodationType } from '@hhh/shared';
+import { withBasePath } from '@/lib/assets';
 import { AlertCircle, BedDouble, MapPin } from 'lucide-react';
+
+export function generateStaticParams() {
+  return [{ slug: 'panchgani-luxury-3-bhk-villa' }];
+}
 
 export const metadata = {
   title: 'Panchgani Luxury 3 BHK Villa — Hari Holiday Home',
@@ -22,7 +27,7 @@ export default function VillaDetailPage() {
           <div className="lg:col-span-7 rounded-2xl bg-white border border-slate-900/10 overflow-hidden flex flex-col">
             <div className="aspect-video w-full overflow-hidden bg-slate-100">
               <img
-                src="/images/villa-panchgani.jpg"
+                src={withBasePath('/images/villa-panchgani.jpg')}
                 alt="Panchgani Luxury 3 BHK Villa"
                 className="w-full h-full object-cover"
               />
